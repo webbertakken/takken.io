@@ -1,6 +1,6 @@
 import type IdealImage from '@site/src/theme/IdealImage'
-import React from 'react'
 import type { ComponentProps } from 'react'
+import React from 'react'
 import type { Chapter } from '../chapters'
 import styles from './BookSpread.module.css'
 import Contents from './Contents'

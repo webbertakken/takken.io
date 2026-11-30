@@ -1,6 +1,6 @@
 import IdealImage from '@site/src/theme/IdealImage'
-import React from 'react'
 import type { ComponentProps } from 'react'
+import React from 'react'
 import styles from './BookSpread.module.css'
 
 type Portrait = ComponentProps<typeof IdealImage>['img']
