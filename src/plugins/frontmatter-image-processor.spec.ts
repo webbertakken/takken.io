@@ -5,8 +5,8 @@ import os from 'node:os'
 import path from 'node:path'
 import sharp from 'sharp'
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
-import frontmatterImageProcessorPlugin from './frontmatter-image-processor'
 import type { ProcessedImageData } from './frontmatter-image-processor'
+import frontmatterImageProcessorPlugin from './frontmatter-image-processor'
 
 const fetchMock = vi.hoisted(() => vi.fn())
 vi.mock('node-fetch', () => ({ default: fetchMock }))
