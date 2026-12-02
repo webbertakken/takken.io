@@ -25,6 +25,7 @@ tools/image-generator/example-images/
 .yarn/*
 !.yarn/releases
 !.yarn/plugins
+!.yarn/patches
 /yalc.lock
 /.yalc
 
