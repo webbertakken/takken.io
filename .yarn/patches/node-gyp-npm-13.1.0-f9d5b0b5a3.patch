@@ -1,0 +1,37 @@
+diff --git a/lib/install.js b/lib/install.js
+index 3580cdd003b210dd1a93baa759c7cddb05e8c79d..6cb73d59c446c4e2ee22599589fb89f447a3033e 100644
+--- a/lib/install.js
++++ b/lib/install.js
+@@ -223,6 +223,9 @@ async function install (gyp, argv) {
+               throw new Error(`${res.status} response downloading ${release.tarballUrl}`)
+             }
+ 
++            // tar 8 extracts a file, not a stream: save the download (checksummed on
++            // the way), extract that file, then remove it so it is not copied to devDir
++            const tarballPath = path.join(tarExtractDir, path.basename(release.tarballUrl).trim())
+             await pipeline(
+               res.body,
+               // content checksum
+@@ -231,13 +234,16 @@ async function install (gyp, argv) {
+                 contentShasums[filename] = checksum
+                 log.verbose('content checksum', filename, checksum)
+               }),
+-              tar.extract({
+-                strip: 1,
+-                cwd: tarExtractDir,
+-                filter: isValid,
+-                onwarn
+-              })
++              createWriteStream(tarballPath)
+             )
++            await tar.extract({
++              file: tarballPath,
++              strip: 1,
++              cwd: tarExtractDir,
++              filter: isValid,
++              onwarn
++            })
++            await fs.rm(tarballPath)
+           } catch (err) {
+           // something went wrong downloading the tarball?
+             if (err.code === 'ENOTFOUND') {
