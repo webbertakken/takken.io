@@ -57,6 +57,7 @@
     "@types/react-dom": "^19",
     "canvas": "^3.2.3",
     "clsx": "^2.1.1",
+    "css-what": "^8.1.0",
     "docusaurus-gtm-plugin": "^0.0.2",
     "docusaurus-plugin-content-gists": "^4.0.0",
     "docusaurus-plugin-sass": "^0.2.6",
@@ -111,6 +112,7 @@
   },
   "resolutions": {
     "sharp": "^0.35.5",
+    "css-what": "^8.1.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "protobufjs": "^7.5.6",
