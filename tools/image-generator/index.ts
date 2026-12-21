@@ -59,7 +59,6 @@ interface ChartOptions {
 
 class TakkenImageGenerator {
   private fontPath: string
-  private fontRegistered: boolean = false
 
   constructor() {
     this.fontPath = join(__dirname, '..', 'fonts')
@@ -77,7 +76,6 @@ class TakkenImageGenerator {
     try {
       registerFont(mainFontPath, { family: 'FiraCodeNerdFontMono' })
       console.log(`✅ Registered FiraCodeNerdFontMono from: ${mainFontPath}`)
-      this.fontRegistered = true
     } catch (error) {
       throw new Error(`Failed to register FiraCodeNerdFontMono: ${error}`)
     }
