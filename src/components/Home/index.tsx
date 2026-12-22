@@ -8,8 +8,8 @@ const Index = (): React.ReactElement => (
     title="About me"
     description="Webber's notes, writing, drawings and free tools, from someone still learning."
   >
-    <main className="px-4 sm:px-8">
-      <BookSpread portrait={require('@site/src/assets/webber.jpg')} chapters={chapters} />
+    <main className="px-3 sm:px-8">
+      <BookSpread chapters={chapters} />
     </main>
   </Layout>
 )

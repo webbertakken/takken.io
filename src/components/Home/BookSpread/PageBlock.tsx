@@ -1,5 +1,5 @@
 import React from 'react'
-import styles from './Hardback.module.css'
+import styles from './BookSpread.module.css'
 
 /** The outline of the right-hand page: dips into the spine, swells beside it, then lies flat. */
 const page = (reach: number, drop: number): string =>
@@ -19,11 +19,11 @@ const Side = (): React.JSX.Element => (
       <path key={leaf} d={page(984 + leaf * 2.2, leaf * 1.7)} className={styles.leaf} />
     ))}
     <path d={page(984, 0)} className={styles.page} />
-    <path d={page(984, 0)} fill="url(#hardback-shade)" />
+    <path d={page(984, 0)} fill="url(#book-shade)" />
   </>
 )
 
-/** The paper of an open hardback, drawn once and stretched behind the text. */
+/** The paper and ribbon of an open hardback, drawn once and stretched behind the text. */
 const PageBlock = (): React.JSX.Element => (
   <svg
     className={styles.pageBlock}
@@ -32,7 +32,7 @@ const PageBlock = (): React.JSX.Element => (
     aria-hidden="true"
   >
     <defs>
-      <linearGradient id="hardback-shade" gradientUnits="userSpaceOnUse" x1="500" x2="984">
+      <linearGradient id="book-shade" gradientUnits="userSpaceOnUse" x1="500" x2="984">
         <stop offset="0" className={styles.shadeGutter} />
         <stop offset="0.03" className={styles.shadeNear} />
         <stop offset="0.085" className={styles.shadeFar} />
@@ -41,7 +41,7 @@ const PageBlock = (): React.JSX.Element => (
         <stop offset="1" className={styles.shadeEdge} />
       </linearGradient>
       <linearGradient
-        id="hardback-ribbon"
+        id="book-ribbon"
         gradientUnits="userSpaceOnUse"
         x1="0"
         x2="0"
@@ -60,7 +60,7 @@ const PageBlock = (): React.JSX.Element => (
       <Side />
     </g>
     <path d={ribbon} className={styles.ribbonOnPage} />
-    <path d={ribbon} fill="url(#hardback-ribbon)" />
+    <path d={ribbon} fill="url(#book-ribbon)" />
   </svg>
 )
 

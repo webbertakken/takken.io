@@ -7,7 +7,7 @@
    "RangeError: Invalid code point" crashes. */
 @source not "../../*.md";
 
-/* Fira Mono arrives from Google Fonts after first paint. Until then, text renders in a local
+/* Fira Mono may arrive after first paint. Until then, text renders in a local
    monospace font resized to Fira Mono's exact advance width and line metrics, so the swap moves
    nothing on the page. */
 @font-face {

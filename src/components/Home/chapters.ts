@@ -1,14 +1,23 @@
+/** A picture of an entry, stored in `static`, at one and two times its shown size. */
+export type Picture = {
+  readonly src: string
+  readonly srcSet: string
+  readonly width: number
+  readonly height: number
+}
+
 /** One line in the home page's table of contents. */
 export type ContentsEntry = {
   readonly title: string
   readonly href: string
-  /** What sits at the end of the dotted leader: a short description or a date. */
-  readonly note: string
+  /** A few words on what it is, or its date. */
+  readonly note?: string
+  /** Shows the entry as a picture instead of a line. */
+  readonly picture?: Picture
   readonly external?: boolean
 }
 
 export type Chapter = {
-  readonly numeral: string
   readonly title: string
   readonly entries: ReadonlyArray<ContentsEntry>
 }
@@ -34,34 +43,42 @@ const latestPosts: ReadonlyArray<ContentsEntry> = [
 
 export const chapters: ReadonlyArray<Chapter> = [
   {
-    numeral: 'i',
     title: 'Things I made',
     entries: [
-      { title: 'Minis.gg', href: 'https://minis.gg', note: 'free games', external: true },
-      { title: 'docs.nu', href: 'https://docs.nu', note: 'free documents', external: true },
-      { title: 'GameCI', href: 'https://game.ci', note: 'open source community', external: true },
+      { title: 'Minis.gg', href: 'https://minis.gg', note: 'play with friends', external: true },
+      {
+        title: 'docs.nu',
+        href: 'https://docs.nu',
+        note: 'write and draw together',
+        external: true,
+      },
+      { title: 'GameCI', href: 'https://game.ci', note: 'open source game builds', external: true },
       {
         title: 'citymap',
         href: 'https://webbertakken.github.io/citymap/',
-        note: 'free code visualiser',
+        note: 'see code as a city',
         external: true,
       },
+      { title: 'Tools', href: '/tools', note: 'small online helpers' },
     ],
   },
-  { numeral: 'ii', title: 'Things I wrote', entries: latestPosts },
   {
-    numeral: 'iii',
     title: 'Things I drew',
     entries: [
       {
         title: 'Iceberg of disconnect',
         href: '/notes/visuals#iceberg-of-disconnect',
-        note: 'visuals',
+        picture: {
+          src: '/images/home/iceberg-240.webp',
+          srcSet: '/images/home/iceberg-240.webp 1x, /images/home/iceberg-480.webp 2x',
+          width: 240,
+          height: 300,
+        },
       },
     ],
   },
+  { title: 'Things I wrote', entries: latestPosts },
   {
-    numeral: 'iv',
     title: 'Things I learned',
     entries: [
       { title: 'Notes', href: '/notes/introduction', note: 'a living reference' },

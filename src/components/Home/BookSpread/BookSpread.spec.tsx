@@ -3,30 +3,33 @@ import { renderWithProviders, screen, within } from '../../../test/test-utils'
 import { chapters } from '../chapters'
 import BookSpread from './BookSpread'
 
-const renderSpread = () =>
-  renderWithProviders(<BookSpread portrait="/webber.jpg" chapters={chapters} />)
+const renderSpread = () => renderWithProviders(<BookSpread chapters={chapters} />)
 
 describe('BookSpread', () => {
-  it('opens with the letter and its signature', () => {
+  it('opens with a greeting and a portrait', () => {
     renderSpread()
 
     expect(screen.getByRole('heading', { level: 1, name: "Hi, I'm Webber." })).toBeInTheDocument()
-    expect(screen.getByText('Webber')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Portrait of Webber/ })).toBeInTheDocument()
   })
 
-  it('shows the portrait as a captioned photo print', () => {
+  it('tells how the work comes about, in order', () => {
     renderSpread()
 
-    const print = screen.getByRole('figure')
+    const steps = within(screen.getByRole('list', { name: 'How I work' })).getAllByRole('listitem')
 
-    expect(within(print).getByRole('img', { name: /Portrait of Webber/ })).toBeInTheDocument()
-    expect(within(print).getByText('Webber, 2026')).toBeInTheDocument()
+    expect(steps.map((step) => step.textContent)).toEqual([
+      'Curiosity',
+      'Essence',
+      'Simplification',
+      'Interaction',
+    ])
   })
 
   it('invites corrections by email', () => {
     renderSpread()
 
-    expect(screen.getByRole('link', { name: 'say so' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'tell me' })).toHaveAttribute(
       'href',
       'mailto:webber@takken.io',
     )
@@ -35,25 +38,30 @@ describe('BookSpread', () => {
   it('lists every chapter of the contents', () => {
     renderSpread()
 
-    const contents = screen.getByRole('navigation', { name: "What you'll find here" })
+    const contents = screen.getByRole('navigation', { name: 'Contents' })
     const titles = within(contents)
-      .getAllByRole('heading', { level: 3 })
+      .getAllByRole('heading', { level: 2 })
       .map((heading) => heading.textContent)
 
-    expect(titles).toEqual([
-      'iThings I made',
-      'iiThings I wrote',
-      'iiiThings I drew',
-      'ivThings I learned',
-    ])
+    expect(titles).toEqual(['Things I made', 'Things I drew', 'Things I wrote', 'Things I learned'])
   })
 
-  it('describes each project instead of bracketing it', () => {
+  it('says what each project is', () => {
     renderSpread()
 
     const docs = screen.getByRole('link', { name: /docs\.nu/ }).closest('li') as HTMLElement
 
-    expect(within(docs).getByText('free documents')).toBeInTheDocument()
+    expect(within(docs).getByText('write and draw together')).toBeInTheDocument()
+  })
+
+  it('shows a drawing as a picture that leads to it', () => {
+    renderSpread()
+
+    const drawing = screen.getByRole('link', { name: 'Iceberg of disconnect' })
+
+    expect(drawing).toHaveAttribute('href', '/notes/visuals#iceberg-of-disconnect')
+    expect(drawing.querySelector('img')).toHaveAttribute('width')
+    expect(drawing.querySelector('img')).toHaveAttribute('height')
   })
 
   it('opens projects in a new tab and says so to screen readers', () => {
@@ -68,10 +76,10 @@ describe('BookSpread', () => {
   it('keeps site pages in the same tab', () => {
     renderSpread()
 
-    const visuals = screen.getByRole('link', { name: 'Iceberg of disconnect' })
+    const tools = screen.getByRole('link', { name: 'Tools' })
 
-    expect(visuals).toHaveAttribute('href', '/notes/visuals#iceberg-of-disconnect')
-    expect(visuals).not.toHaveAttribute('target')
+    expect(tools).toHaveAttribute('href', '/tools')
+    expect(tools).not.toHaveAttribute('target')
   })
 
   it('links to everywhere else Webber can be found', () => {

@@ -1,34 +1,27 @@
-import type IdealImage from '@site/src/theme/IdealImage'
-import type { ComponentProps } from 'react'
 import React from 'react'
 import type { Chapter } from '../chapters'
 import styles from './BookSpread.module.css'
 import Contents from './Contents'
 import Elsewhere from './Elsewhere'
-import Letter from './Letter'
-
-interface Props {
-  portrait: ComponentProps<typeof IdealImage>['img']
-  chapters: ReadonlyArray<Chapter>
-}
-
-const page = 'px-6 py-8 sm:px-12 sm:py-10'
+import Introduction from './Introduction'
+import PageBlock from './PageBlock'
 
 /**
- * The home page as an open book: a letter on the left page, the table of contents on the right,
- * tilting up from the spine. On narrow screens the pages stack on one sheet.
+ * The home page as a clothbound book, lying open: how the work comes about on the left page, what
+ * came of it on the right. On narrow screens the pages follow each other in one upright book.
  */
-const BookSpread = ({ portrait, chapters }: Props): React.JSX.Element => (
-  <div
-    className={`${styles.book} mx-auto my-6 grid max-w-6xl sm:my-10 md:my-14 xl:my-20 xl:max-w-[min(72rem,calc(100vw-12.5rem))] xl:grid-cols-2`}
-  >
-    <div className={`${page} ${styles.leftPage} flex flex-col justify-between gap-8`}>
-      <Letter portrait={portrait} />
+const BookSpread = ({ chapters }: { chapters: ReadonlyArray<Chapter> }): React.JSX.Element => (
+  <div className={styles.book}>
+    <PageBlock />
+    <div className={styles.leftPage}>
+      <Introduction />
       <Elsewhere />
     </div>
-    <div className={`${page} ${styles.rightPage}`}>
+    <div className={styles.rightPage}>
       <Contents chapters={chapters} />
+      <p className={styles.free}>All of it is free. Help yourself.</p>
     </div>
+    <span className={styles.ribbonTail} aria-hidden="true" />
   </div>
 )
 
