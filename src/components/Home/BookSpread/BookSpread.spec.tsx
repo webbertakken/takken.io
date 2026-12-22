@@ -16,7 +16,9 @@ describe('BookSpread', () => {
   it('tells how Webber learns, in order', () => {
     renderSpread()
 
-    const steps = within(screen.getByRole('list', { name: 'How I learn' })).getAllByRole('listitem')
+    const steps = within(screen.getByRole('list', { name: 'My usual process:' })).getAllByRole(
+      'listitem',
+    )
 
     expect(steps.map((step) => step.textContent)).toEqual([
       'Exploring',
@@ -40,12 +42,13 @@ describe('BookSpread', () => {
     }
   })
 
-  it('invites corrections by email', () => {
+  it('invites input right above the ways to send it', () => {
     renderSpread()
 
-    expect(screen.getByRole('link', { name: 'tell me' })).toHaveAttribute(
-      'href',
-      'mailto:webber@takken.io',
+    const invitation = screen.getByText(/feel free to contact me/)
+
+    expect(invitation.closest('article')?.nextElementSibling).toBe(
+      screen.getByRole('list', { name: 'Elsewhere' }),
     )
   })
 
@@ -102,6 +105,10 @@ describe('BookSpread', () => {
     const elsewhere = within(screen.getByRole('list', { name: 'Elsewhere' }))
 
     expect(elsewhere.getAllByRole('link')).toHaveLength(6)
+    expect(elsewhere.getByRole('link', { name: 'Email' })).toHaveAttribute(
+      'href',
+      'mailto:webber@takken.io',
+    )
     expect(elsewhere.getByRole('link', { name: 'Email' })).not.toHaveAttribute('target')
     expect(elsewhere.getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank')
   })

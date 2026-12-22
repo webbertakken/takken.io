@@ -4,9 +4,9 @@ import Circle from './Circle'
 import { Exploring, Building, Sharing, Simplifying } from './Doodles'
 
 /** How Webber learns, drawn as the loop it is: what others say back starts the next round. */
-const Loop = (): React.JSX.Element => (
+const Loop = ({ labelledBy }: { labelledBy: string }): React.JSX.Element => (
   <div className={styles.loop}>
-    <ol aria-label="How I learn">
+    <ol aria-labelledby={labelledBy}>
       <li className={styles.exploring}>
         <Exploring />
         Exploring
