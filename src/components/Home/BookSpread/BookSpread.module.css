@@ -240,6 +240,11 @@
   transform: rotate(2.5deg);
 }
 
+/* Fills each line before it starts the next. */
+.introduction p:first-of-type {
+  text-wrap: wrap;
+}
+
 .introduction .closing {
   font-size: 1rem;
   text-wrap: balance;
@@ -561,6 +566,10 @@
   .introduction p:first-of-type,
   .introduction .closing {
     min-height: 4lh;
+  }
+
+  .introduction p:first-of-type {
+    font-size: clamp(0.9375rem, 1.55vw, 1.0625rem);
   }
 
   .portrait {

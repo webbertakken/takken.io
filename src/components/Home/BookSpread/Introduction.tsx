@@ -11,7 +11,7 @@ const Introduction = (): React.JSX.Element => (
         <path className={styles.underline} d="M3 8C60 2 118 3 170 5s88 2 127-2" />
       </svg>
     </h1>
-    <p>I'm a techie from Holland who's curious about many things and always still learning.</p>
+    <p>I'm a techie from Holland who's curious about many things and always learning.</p>
     <div className={`${styles.print} ${styles.portrait}`}>
       <img
         src="/images/home/webber-384.webp"
