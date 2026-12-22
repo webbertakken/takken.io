@@ -23,7 +23,7 @@ const places = [
 
 /** Where else to find Webber, set quietly at the foot of the letter. */
 const Elsewhere = (): React.JSX.Element => (
-  <ul aria-label="Elsewhere" className="m-0 flex list-none gap-1 p-0">
+  <ul aria-label="Elsewhere" className="m-0 flex flex-wrap list-none gap-1 p-0">
     {places.map(({ label, href, Icon }) => (
       <li key={label}>
         <a

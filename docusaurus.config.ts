@@ -3,6 +3,7 @@ import type { BlogPost } from '@docusaurus/plugin-content-blog'
 import type * as Preset from '@docusaurus/preset-classic'
 import type { Config } from '@docusaurus/types'
 import { themes } from 'prism-react-renderer'
+import firaMonoPlugin from './src/plugins/fira-mono.cjs'
 import frontmatterImageProcessorPlugin from './src/plugins/frontmatter-image-processor'
 import tailwindPlugin from './src/plugins/tailwind-config.cjs'
 
@@ -40,6 +41,7 @@ export default {
   themes: ['@docusaurus/theme-mermaid'],
 
   plugins: [
+    firaMonoPlugin,
     tailwindPlugin,
     frontmatterImageProcessorPlugin,
     ['docusaurus-plugin-sass', {}],
