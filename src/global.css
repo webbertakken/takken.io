@@ -90,6 +90,50 @@
   line-gap-override: 0%;
 }
 
+/* Shantell Sans, the handwriting of the home page, gets the same treatment. Its letters differ in
+   width, so these fallbacks match its average over the text of that page, and break its lines alike. */
+@font-face {
+  font-family: 'Shantell Sans Arial fallback';
+  font-weight: 100 599;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
+  size-adjust: 110%;
+  ascent-override: 92.73%;
+  descent-override: 29.09%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Shantell Sans Arial fallback';
+  font-weight: 600 900;
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+    local('LiberationSans-Bold');
+  size-adjust: 113.17%;
+  ascent-override: 90.13%;
+  descent-override: 28.28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Shantell Sans Roboto fallback';
+  font-weight: 100 599;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 112.35%;
+  ascent-override: 90.79%;
+  descent-override: 28.48%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Shantell Sans Roboto fallback';
+  font-weight: 600 900;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 120.06%;
+  ascent-override: 84.96%;
+  descent-override: 26.65%;
+  line-gap-override: 0%;
+}
+
 /* Base theme */
 @theme {
   --font-base:

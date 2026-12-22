@@ -7,8 +7,8 @@ import Introduction from './Introduction'
 import PageBlock from './PageBlock'
 
 /**
- * The home page as a clothbound book, lying open: how the work comes about on the left page, what
- * came of it on the right. On narrow screens the pages follow each other in one upright book.
+ * The home page as a clothbound book, lying open: how Webber learns on the left page, what came of
+ * it on the right. On narrow screens the pages follow each other in one upright book.
  */
 const BookSpread = ({ chapters }: { chapters: ReadonlyArray<Chapter> }): React.JSX.Element => (
   <div className={styles.book}>

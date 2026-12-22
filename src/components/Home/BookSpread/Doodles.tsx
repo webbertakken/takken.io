@@ -9,7 +9,7 @@ const Doodle = ({ children }: { children: ReactNode }): React.JSX.Element => (
 )
 
 /** A magnifying glass that finds a question. */
-export const Curiosity = (): React.JSX.Element => (
+export const Exploring = (): React.JSX.Element => (
   <Doodle>
     <path
       className={styles.gold}
@@ -21,19 +21,22 @@ export const Curiosity = (): React.JSX.Element => (
   </Doodle>
 )
 
-/** A gem that lies under the surface. */
-export const Essence = (): React.JSX.Element => (
+/** A mallet. */
+export const Building = (): React.JSX.Element => (
   <Doodle>
-    <path d="M4 20c8-1 14 0 20 0M48 20c7-1 13 0 20-.5" />
-    <path d="M24 20c1 9 3 17 6 23M48 20c-1 9-3 17-6 23" />
-    <path d="M36 5v20" strokeDasharray="4 5" />
-    <path className={styles.teal} d="M27 45h18l5 6-14 11-14-11Z" />
-    <path d="M22 51h28M31 51l5 11 5-11" />
+    <g transform="rotate(-38 36 32)">
+      <path className={styles.gold} d="M32 25h8c1 12 1 24 1 35-3 2-7 2-10 0 0-11 0-23 1-35Z" />
+      <path
+        className={styles.teal}
+        d="M14 5c15-2 29-2 44 0 1 7 1 13 0 20-15 2-29 2-44 0-1-7-1-13 0-20Z"
+      />
+      <path d="M22 4.5c-1 7-1 14 0 21M50 4.5c1 7 1 14 0 21" />
+    </g>
   </Doodle>
 )
 
 /** A sheet with a few plain lines, and the pencil that drew them. */
-export const Simplification = (): React.JSX.Element => (
+export const Simplifying = (): React.JSX.Element => (
   <Doodle>
     <path
       className={styles.paper}
@@ -45,7 +48,7 @@ export const Simplification = (): React.JSX.Element => (
 )
 
 /** Two speech bubbles: one that asks and one that answers. */
-export const Interaction = (): React.JSX.Element => (
+export const Sharing = (): React.JSX.Element => (
   <Doodle>
     <path
       className={styles.teal}
@@ -57,12 +60,4 @@ export const Interaction = (): React.JSX.Element => (
     />
     <path className={styles.thick} d="M17 19v.6M27 19v.6M37 19v.6" />
   </Doodle>
-)
-
-/** A curved arrow in the hand of the iceberg drawing. It points right; turn it with CSS. */
-export const Arrow = ({ className }: { className?: string }): React.JSX.Element => (
-  <svg className={className} viewBox="0 0 64 28" width="64" height="28" aria-hidden="true">
-    <path className={styles.stroke} pathLength="1" d="M4 21C16 7 34 4 51 12" />
-    <path className={styles.head} d="m61 17-13 .5 5-11Z" />
-  </svg>
 )

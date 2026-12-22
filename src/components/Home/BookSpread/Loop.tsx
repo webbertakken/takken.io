@@ -1,32 +1,30 @@
 import React from 'react'
 import styles from './BookSpread.module.css'
-import { Arrow, Curiosity, Essence, Interaction, Simplification } from './Doodles'
+import Circle from './Circle'
+import { Exploring, Building, Sharing, Simplifying } from './Doodles'
 
-/** How Webber works, drawn as the loop it is: what others say back starts the next round. */
+/** How Webber learns, drawn as the loop it is: what others say back starts the next round. */
 const Loop = (): React.JSX.Element => (
   <div className={styles.loop}>
-    <ol aria-label="How I work">
-      <li className={styles.curiosity}>
-        <Curiosity />
-        Curiosity
+    <ol aria-label="How I learn">
+      <li className={styles.exploring}>
+        <Exploring />
+        Exploring
       </li>
-      <li className={styles.essence}>
-        <Essence />
-        Essence
+      <li className={styles.building}>
+        <Building />
+        Building
       </li>
-      <li className={styles.simplification}>
-        <Simplification />
-        Simplification
+      <li className={styles.simplifying}>
+        <Simplifying />
+        Simplifying
       </li>
-      <li className={styles.interaction}>
-        <Interaction />
-        Interaction
+      <li className={styles.sharing}>
+        <Sharing />
+        Sharing
       </li>
     </ol>
-    <Arrow className={styles.toEssence} />
-    <Arrow className={styles.toSimplification} />
-    <Arrow className={styles.toInteraction} />
-    <Arrow className={styles.toCuriosity} />
+    <Circle />
   </div>
 )
 

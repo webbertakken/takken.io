@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './BookSpread.module.css'
 import Loop from './Loop'
 
-/** The left-hand page: who Webber is, and how everything in the book comes about. */
+/** The left-hand page: who Webber is, and how he learns. */
 const Introduction = (): React.JSX.Element => (
   <article className={styles.introduction}>
     <header>
@@ -13,10 +13,7 @@ const Introduction = (): React.JSX.Element => (
             <path className={styles.underline} d="M3 8C60 2 118 3 170 5s88 2 127-2" />
           </svg>
         </h1>
-        <p>
-          I'm a techie from Holland, still learning. Everything in this book came about the same
-          way:
-        </p>
+        <p>I'm a techie from Holland. I'm curious and always trying to learn.</p>
       </div>
       <div className={`${styles.print} ${styles.portrait}`}>
         <img
@@ -32,8 +29,9 @@ const Introduction = (): React.JSX.Element => (
     </header>
     <Loop />
     <p>
-      If something is unclear or wrong, please <a href="mailto:webber@takken.io">tell me</a>. That's
-      usually where the next round starts.
+      If something is unclear or wrong, please <a href="mailto:webber@takken.io">tell me</a>.
+      <br />
+      That's usually where the next round starts.
     </p>
   </article>
 )

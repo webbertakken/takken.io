@@ -13,17 +13,31 @@ describe('BookSpread', () => {
     expect(screen.getByRole('img', { name: /Portrait of Webber/ })).toBeInTheDocument()
   })
 
-  it('tells how the work comes about, in order', () => {
+  it('tells how Webber learns, in order', () => {
     renderSpread()
 
-    const steps = within(screen.getByRole('list', { name: 'How I work' })).getAllByRole('listitem')
+    const steps = within(screen.getByRole('list', { name: 'How I learn' })).getAllByRole('listitem')
 
     expect(steps.map((step) => step.textContent)).toEqual([
-      'Curiosity',
-      'Essence',
-      'Simplification',
-      'Interaction',
+      'Exploring',
+      'Building',
+      'Simplifying',
+      'Sharing',
     ])
+  })
+
+  it('draws its arrows along one circle', () => {
+    const { container } = renderSpread()
+
+    const arcs = [...container.querySelectorAll('[data-circle] path[d*="A"]')].map((path) =>
+      (path.getAttribute('d') as string).match(/-?[\d.]+/g)?.map(Number),
+    ) as number[][]
+
+    expect(arcs).toHaveLength(4)
+    for (const [startX, startY, radius, , , , , endX, endY] of arcs) {
+      expect(Math.hypot(startX, startY)).toBeCloseTo(radius, 0)
+      expect(Math.hypot(endX, endY)).toBeCloseTo(radius, 0)
+    }
   })
 
   it('invites corrections by email', () => {
@@ -90,5 +104,11 @@ describe('BookSpread', () => {
     expect(elsewhere.getAllByRole('link')).toHaveLength(6)
     expect(elsewhere.getByRole('link', { name: 'Email' })).not.toHaveAttribute('target')
     expect(elsewhere.getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank')
+  })
+
+  it('uses only characters its handwriting holds', () => {
+    const { container } = renderSpread()
+
+    expect(container.textContent).toMatch(/^[ -~]+$/)
   })
 })
