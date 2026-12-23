@@ -7,7 +7,9 @@ const fallbacks = ['Menlo', 'Consolas', 'DejaVu', 'Liberation'].map(
   (name) => `Fira Mono ${name} fallback`,
 )
 
-describe('Fira Mono fallback fonts', () => {
+const handwritingFallbacks = ['Arial', 'Roboto'].map((name) => `Shantell Sans ${name} fallback`)
+
+describe('fallback fonts', () => {
   let css = ''
 
   beforeAll(async () => {
@@ -15,18 +17,28 @@ describe('Fira Mono fallback fonts', () => {
     css = files.map((file) => readFileSync(file, 'utf8')).join('\n')
   })
 
-  it.each(fallbacks)('ships a metric-matched face for %s', (family) => {
-    const faces = css.match(/@font-face\{[^}]*\}/g) ?? []
-    const face = faces.find((rule) => rule.includes(family))
+  it.each([...fallbacks, ...handwritingFallbacks])(
+    'ships a metric-matched face for %s',
+    (family) => {
+      const faces = css.match(/@font-face\{[^}]*\}/g) ?? []
+      const face = faces.find((rule) => rule.includes(family))
 
-    expect(face).toMatch(/size-adjust:[\d.]+%/)
-    expect(face).toMatch(/ascent-override:[\d.]+%/)
-  })
+      expect(face).toMatch(/size-adjust:[\d.]+%/)
+      expect(face).toMatch(/ascent-override:[\d.]+%/)
+    },
+  )
 
   it('tries every fallback straight after Fira Mono', () => {
     const stack = css.match(/--font-base:([^;]+);/)?.[1].replace(/["']/g, '') ?? ''
     const families = stack.split(',').map((family) => family.trim())
 
     expect(families.slice(0, 5)).toEqual(['Fira Mono', ...fallbacks])
+  })
+
+  it('tries every handwriting fallback straight after Shantell Sans', () => {
+    const stack = css.match(/font-family:(Shantell Sans,[^;}]+)/)?.[1] ?? ''
+    const families = stack.split(',').map((family) => family.trim())
+
+    expect(families.slice(0, 3)).toEqual(['Shantell Sans', ...handwritingFallbacks])
   })
 })

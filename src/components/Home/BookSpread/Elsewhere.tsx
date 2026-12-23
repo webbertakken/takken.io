@@ -21,9 +21,9 @@ const places = [
   { label: 'Twitch', href: 'https://twitch.tv/webbertakken', Icon: FaTwitch },
 ] as const
 
-/** Where else to find Webber, set quietly at the foot of the letter. */
+/** Where else to find Webber, set quietly at the foot of the page. */
 const Elsewhere = (): React.JSX.Element => (
-  <ul aria-label="Elsewhere" className="m-0 flex list-none gap-1 p-0">
+  <ul aria-label="Elsewhere" className="my-0 mr-0 -ml-3 flex list-none flex-wrap p-0 sm:gap-1">
     {places.map(({ label, href, Icon }) => (
       <li key={label}>
         <a

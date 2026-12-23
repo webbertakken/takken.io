@@ -3,57 +3,82 @@ import { renderWithProviders, screen, within } from '../../../test/test-utils'
 import { chapters } from '../chapters'
 import BookSpread from './BookSpread'
 
-const renderSpread = () =>
-  renderWithProviders(<BookSpread portrait="/webber.jpg" chapters={chapters} />)
+const renderSpread = () => renderWithProviders(<BookSpread chapters={chapters} />)
 
 describe('BookSpread', () => {
-  it('opens with the letter and its signature', () => {
+  it('opens with a greeting and a portrait', () => {
     renderSpread()
 
     expect(screen.getByRole('heading', { level: 1, name: "Hi, I'm Webber." })).toBeInTheDocument()
-    expect(screen.getByText('Webber')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Portrait of Webber/ })).toBeInTheDocument()
   })
 
-  it('shows the portrait as a captioned photo print', () => {
+  it('tells how Webber learns, in order', () => {
     renderSpread()
 
-    const print = screen.getByRole('figure')
+    const steps = within(screen.getByRole('list', { name: 'My usual process:' })).getAllByRole(
+      'listitem',
+    )
 
-    expect(within(print).getByRole('img', { name: /Portrait of Webber/ })).toBeInTheDocument()
-    expect(within(print).getByText('Webber, 2026')).toBeInTheDocument()
+    expect(steps.map((step) => step.textContent)).toEqual([
+      'Exploring',
+      'Building',
+      'Simplifying',
+      'Sharing',
+    ])
   })
 
-  it('invites corrections by email', () => {
+  it('draws its arrows along one circle', () => {
+    const { container } = renderSpread()
+
+    const arcs = [...container.querySelectorAll('[data-circle] path[d*="A"]')].map((path) =>
+      (path.getAttribute('d') as string).match(/-?[\d.]+/g)?.map(Number),
+    ) as number[][]
+
+    expect(arcs).toHaveLength(4)
+    for (const [startX, startY, radius, , , , , endX, endY] of arcs) {
+      expect(Math.hypot(startX, startY)).toBeCloseTo(radius, 0)
+      expect(Math.hypot(endX, endY)).toBeCloseTo(radius, 0)
+    }
+  })
+
+  it('invites input right above the ways to send it', () => {
     renderSpread()
 
-    expect(screen.getByRole('link', { name: 'say so' })).toHaveAttribute(
-      'href',
-      'mailto:webber@takken.io',
+    const invitation = screen.getByText(/feel free to contact me/)
+
+    expect(invitation.closest('article')?.nextElementSibling).toBe(
+      screen.getByRole('list', { name: 'Elsewhere' }),
     )
   })
 
   it('lists every chapter of the contents', () => {
     renderSpread()
 
-    const contents = screen.getByRole('navigation', { name: "What you'll find here" })
+    const contents = screen.getByRole('navigation', { name: 'Contents' })
     const titles = within(contents)
-      .getAllByRole('heading', { level: 3 })
+      .getAllByRole('heading', { level: 2 })
       .map((heading) => heading.textContent)
 
-    expect(titles).toEqual([
-      'iThings I made',
-      'iiThings I wrote',
-      'iiiThings I drew',
-      'ivThings I learned',
-    ])
+    expect(titles).toEqual(['Things I made', 'Things I drew', 'Things I wrote', 'Things I learned'])
   })
 
-  it('describes each project instead of bracketing it', () => {
+  it('says what each project is', () => {
     renderSpread()
 
     const docs = screen.getByRole('link', { name: /docs\.nu/ }).closest('li') as HTMLElement
 
-    expect(within(docs).getByText('free documents')).toBeInTheDocument()
+    expect(within(docs).getByText('write and draw together')).toBeInTheDocument()
+  })
+
+  it('shows a drawing as a picture that leads to it', () => {
+    renderSpread()
+
+    const drawing = screen.getByRole('link', { name: 'Iceberg of disconnect' })
+
+    expect(drawing).toHaveAttribute('href', '/notes/visuals#iceberg-of-disconnect')
+    expect(drawing.querySelector('img')).toHaveAttribute('width')
+    expect(drawing.querySelector('img')).toHaveAttribute('height')
   })
 
   it('opens projects in a new tab and says so to screen readers', () => {
@@ -68,10 +93,10 @@ describe('BookSpread', () => {
   it('keeps site pages in the same tab', () => {
     renderSpread()
 
-    const visuals = screen.getByRole('link', { name: 'Iceberg of disconnect' })
+    const tools = screen.getByRole('link', { name: 'Tools' })
 
-    expect(visuals).toHaveAttribute('href', '/notes/visuals#iceberg-of-disconnect')
-    expect(visuals).not.toHaveAttribute('target')
+    expect(tools).toHaveAttribute('href', '/tools')
+    expect(tools).not.toHaveAttribute('target')
   })
 
   it('links to everywhere else Webber can be found', () => {
@@ -80,7 +105,17 @@ describe('BookSpread', () => {
     const elsewhere = within(screen.getByRole('list', { name: 'Elsewhere' }))
 
     expect(elsewhere.getAllByRole('link')).toHaveLength(6)
+    expect(elsewhere.getByRole('link', { name: 'Email' })).toHaveAttribute(
+      'href',
+      'mailto:webber@takken.io',
+    )
     expect(elsewhere.getByRole('link', { name: 'Email' })).not.toHaveAttribute('target')
     expect(elsewhere.getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank')
+  })
+
+  it('uses only characters its handwriting holds', () => {
+    const { container } = renderSpread()
+
+    expect(container.textContent).toMatch(/^[ -~]+$/)
   })
 })
