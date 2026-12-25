@@ -18,16 +18,6 @@ mise install
 yarn install
 ```
 
-### Environment variables
-
-Create a `.env` file in the root of the project using the following command
-
-```shell
-cp .env.dist .env
-```
-
-Now fill the `.env` file with the correct values.
-
 ## Develop
 
 ```shell
