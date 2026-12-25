@@ -17231,6 +17231,9 @@ __metadata:
     vite: "npm:^8"
     vitest: "npm:^5"
     webpack: "npm:^5.104.1"
+  dependenciesMeta:
+    canvas:
+      built: true
   languageName: unknown
   linkType: soft
 
