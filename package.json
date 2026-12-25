@@ -151,6 +151,11 @@
       "last 1 safari version"
     ]
   },
+  "dependenciesMeta": {
+    "canvas": {
+      "built": true
+    }
+  },
   "packageManager": "yarn@4.19.0",
   "engines": {
     "node": ">=24"
