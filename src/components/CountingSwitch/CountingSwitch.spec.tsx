@@ -1,12 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { Standing } from '../../domain/visits/Visits'
 
-const isOn = vi.fn<() => Promise<boolean | null>>()
+const standing = vi.fn<() => Promise<Standing>>()
 const turn = vi.fn<(to: 'on' | 'off') => Promise<boolean>>()
 
 vi.mock('@site/src/domain/visits/Visits', () => ({
-  Visits: { isOn: () => isOn(), turn: (to: 'on' | 'off') => turn(to) },
+  Visits: { standing: () => standing(), turn: (to: 'on' | 'off') => turn(to) },
 }))
 
 import CountingSwitch from './CountingSwitch'
@@ -15,7 +16,7 @@ const theSwitch = () => screen.getByRole('switch', { name: 'Count this browser' 
 
 describe('CountingSwitch', () => {
   beforeEach(() => {
-    isOn.mockResolvedValue(true)
+    standing.mockReset().mockResolvedValue('on')
     turn.mockReset().mockResolvedValue(true)
   })
 
@@ -33,22 +34,34 @@ describe('CountingSwitch', () => {
     expect(turn).toHaveBeenLastCalledWith('on')
   })
 
-  it('stays as it was when the server does not answer, and says so', async () => {
+  it('says that a choice was not kept, and how it stands now', async () => {
     turn.mockResolvedValue(false)
     render(<CountingSwitch />)
     await screen.findByText('This browser is counted.')
 
     fireEvent.click(theSwitch())
 
-    await screen.findByText('That did not work. Please try again.')
+    await screen.findByText(/^Your choice was not kept.*This browser is counted\.$/)
     expect(theSwitch()).toBeChecked()
   })
 
   it('cannot be used where nothing is counted', async () => {
-    isOn.mockResolvedValue(null)
+    standing.mockResolvedValue('not here')
     render(<CountingSwitch />)
 
     await screen.findByText('Visits are not counted here.')
     expect(theSwitch()).toBeDisabled()
+  })
+
+  it('asks again when it could not find out', async () => {
+    standing.mockResolvedValueOnce('not known')
+    render(<CountingSwitch />)
+    await screen.findByText('We could not find out whether this browser is counted.')
+    expect(theSwitch()).toBeDisabled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+
+    await screen.findByText('This browser is counted.')
+    expect(theSwitch()).toBeEnabled()
   })
 })

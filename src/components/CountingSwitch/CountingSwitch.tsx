@@ -1,11 +1,12 @@
-import { Visits } from '@site/src/domain/visits/Visits'
-import React, { useEffect, useState } from 'react'
+import { type Standing, Visits } from '@site/src/domain/visits/Visits'
+import React, { useCallback, useEffect, useState } from 'react'
 
-type State = 'asking' | 'unknown' | 'on' | 'off'
+type State = Standing | 'asking'
 
 const words: Record<State, string> = {
   asking: 'One moment…',
-  unknown: 'Visits are not counted here.',
+  'not here': 'Visits are not counted here.',
+  'not known': 'We could not find out whether this browser is counted.',
   on: 'This browser is counted.',
   off: 'This browser is not counted.',
 }
@@ -15,9 +16,12 @@ const CountingSwitch = (): React.JSX.Element => {
   const [state, setState] = useState<State>('asking')
   const [hasFailed, setHasFailed] = useState(false)
 
-  useEffect(() => {
-    void Visits.isOn().then((isOn) => setState(isOn === null ? 'unknown' : isOn ? 'on' : 'off'))
+  const ask = useCallback(async (): Promise<void> => {
+    setState('asking')
+    setState(await Visits.standing())
   }, [])
+
+  useEffect(() => void ask(), [ask])
 
   const isOn = state === 'on'
   const turn = async (): Promise<void> => {
@@ -25,6 +29,7 @@ const CountingSwitch = (): React.JSX.Element => {
     const isDone = await Visits.turn(to)
     setHasFailed(!isDone)
     if (isDone) setState(to)
+    else await ask()
   }
 
   return (
@@ -38,7 +43,7 @@ const CountingSwitch = (): React.JSX.Element => {
           role="switch"
           aria-checked={isOn}
           aria-labelledby="counting-switch"
-          disabled={state === 'asking' || state === 'unknown'}
+          disabled={state !== 'on' && state !== 'off'}
           onClick={() => void turn()}
           className={`relative h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-solid transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
             isOn
@@ -55,8 +60,18 @@ const CountingSwitch = (): React.JSX.Element => {
         </button>
       </div>
       <p role="status" className="mt-2 mb-0 text-sm text-gray-600 dark:text-gray-400">
-        {hasFailed ? 'That did not work. Please try again.' : words[state]}
+        {hasFailed && 'Your choice was not kept. Does this browser allow cookies here? '}
+        {words[state]}
       </p>
+      {state === 'not known' && (
+        <button
+          type="button"
+          onClick={() => void ask()}
+          className="mt-3 cursor-pointer rounded-lg border border-solid border-gray-500 bg-transparent px-4 py-2 text-sm font-medium text-gray-900 dark:border-gray-400 dark:text-white"
+        >
+          Try again
+        </button>
+      )}
     </div>
   )
 }

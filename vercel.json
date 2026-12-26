@@ -1,4 +1,7 @@
 {
   "installCommand": "./scripts/vercel-install.sh",
-  "buildCommand": "./bin/mise exec -- yarn build"
+  "buildCommand": "./bin/mise exec -- yarn build",
+  "functions": {
+    "api/reflex.ts": { "installCommand": "" }
+  }
 }
