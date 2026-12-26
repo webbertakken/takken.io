@@ -15559,6 +15559,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"reflex-site@file:./vendor/reflex-site-0.0.0.tgz::locator=takken-io%40workspace%3A.":
+  version: 0.0.0
+  resolution: "reflex-site@file:./vendor/reflex-site-0.0.0.tgz#./vendor/reflex-site-0.0.0.tgz::hash=6281b1&locator=takken-io%40workspace%3A."
+  dependencies:
+    valibot: "npm:^1.6.0"
+  checksum: 10/0b67e0c817bd5ad9ecf560fca1525fc768187dfd100392f16aac207ea89985dccf77b4e067552a73c82ccc270e0463c6d5c5ffd9f0ea06462152b1c49e743666
+  languageName: node
+  linkType: hard
+
 "regenerate-unicode-properties@npm:^10.3.0":
   version: 10.3.0
   resolution: "regenerate-unicode-properties@npm:10.3.0"
@@ -17219,6 +17228,7 @@ __metadata:
     react-hot-toast: "npm:^2.6.0"
     react-icons: "npm:^5.6.0"
     react-simple-code-editor: "npm:^0.14.1"
+    reflex-site: "file:./vendor/reflex-site-0.0.0.tgz"
     sass: "npm:^2.0.0"
     sharp: "npm:^0.35.5"
     stylelint: "npm:^18"
@@ -18114,6 +18124,18 @@ __metadata:
   version: 3.0.1
   resolution: "v8-compile-cache-lib@npm:3.0.1"
   checksum: 10/88d3423a52b6aaf1836be779cab12f7016d47ad8430dffba6edf766695e6d90ad4adaa3d8eeb512cc05924f3e246c4a4ca51e089dccf4402caa536b5e5be8961
+  languageName: node
+  linkType: hard
+
+"valibot@npm:^1.6.0":
+  version: 1.6.0
+  resolution: "valibot@npm:1.6.0"
+  peerDependencies:
+    typescript: ">=5"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10/deaaa5b6d7a216accca78d5a0674572fdd43662f3f1ebc7bb522ab181c19bef5bf6028b628b6f217ca2bda3789cca1ef6a94949fdd0bd98a174c04599045a06d
   languageName: node
   linkType: hard
 
