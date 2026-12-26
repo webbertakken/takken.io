@@ -2,7 +2,9 @@ import matter from 'gray-matter'
 // @vitest-environment node
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { postOf, toolOf, vocabulary } from './vocabulary'
+import { postOf, toolOf, vocabularyOf } from './vocabulary'
+
+const vocabulary = vocabularyOf(['/', '/notes/go/', '/blog/tags/tools'])
 
 const folders = (path: string): string[] =>
   readdirSync(path, { withFileTypes: true })
@@ -25,6 +27,14 @@ describe('vocabulary', () => {
 
     expect([...vocabulary.events.tool.used].sort()).toEqual([...tools].sort())
     expect(vocabulary.steps).toEqual(expect.arrayContaining(tools.map((name) => `/tools/${name}`)))
+  })
+})
+
+describe('the pages of the site', () => {
+  it('are told by themselves, with the parts that they are in', () => {
+    expect(vocabulary.events).toMatchObject({
+      visit: { part: ['/', '/notes', '/blog'], page: ['/', '/notes/go/', '/blog/tags/tools'] },
+    })
   })
 })
 

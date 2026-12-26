@@ -1,5 +1,7 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment'
 import siteConfig from '@generated/docusaurus.config'
+import routes from '@generated/routes'
+import { pagesIn } from '../domain/visits/pagesIn'
 import { Visits } from '../domain/visits/Visits'
 
 /** How Docusaurus begins the line about an error that React recovered from. */
@@ -15,6 +17,6 @@ const hearRecovered = (): void => {
 }
 
 if (ExecutionEnvironment.canUseDOM) {
-  Visits.start(siteConfig.customFields?.version)
+  Visits.start(siteConfig.customFields?.version, pagesIn(routes))
   hearRecovered()
 }

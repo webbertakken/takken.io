@@ -7,6 +7,7 @@ import fontsPlugin from './src/plugins/fonts.cjs'
 import frontmatterImageProcessorPlugin from './src/plugins/frontmatter-image-processor'
 import sourceMapsPlugin from './src/plugins/source-maps.cjs'
 import tailwindPlugin from './src/plugins/tailwind-config.cjs'
+import vocabularyPlugin from './src/plugins/vocabulary'
 
 // Errors that are actually in plugins may be hidden if stacktrace only shows 10 lines.
 Error.stackTraceLimit = 20
@@ -52,6 +53,7 @@ export default {
     fontsPlugin,
     tailwindPlugin,
     sourceMapsPlugin,
+    vocabularyPlugin,
     frontmatterImageProcessorPlugin,
     ['docusaurus-plugin-sass', {}],
     [

@@ -1,7 +1,7 @@
 import { tellReflex } from 'reflex-site/page'
-import { vocabulary } from './vocabulary'
+import { vocabularyOf } from './vocabulary'
 
-type Telling = ReturnType<typeof tellReflex<typeof vocabulary>>
+type Telling = ReturnType<typeof tellReflex<ReturnType<typeof vocabularyOf>>>
 
 /** Null on the server, on a preview and while developing, where nothing is told. */
 let telling: Telling | null = null
@@ -9,9 +9,9 @@ let telling: Telling | null = null
 /** What a visit tells of itself, which is never who somebody is. */
 export const Visits = {
   /** Once in each page that loads. A page of no version is not one that visitors see. */
-  start: (version: unknown): void => {
+  start: (version: unknown, pages: readonly string[]): void => {
     if (typeof version === 'string' && version !== '')
-      telling = tellReflex({ vocabulary, version, path: '/api/reflex' })
+      telling = tellReflex({ vocabulary: vocabularyOf(pages), version, path: '/api/reflex' })
   },
 
   event: (...event: Parameters<Telling['event']>): void => telling?.event(...event),
