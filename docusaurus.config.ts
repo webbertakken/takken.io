@@ -20,10 +20,12 @@ export default {
   onBrokenLinks: 'throw',
   favicon: 'images/icons/favicon.ico',
 
-  // The commit that visitors see. A preview and a build at home have none, and tell of no visit.
+  // The commit that visitors see, once there is a Reflex to tell. A preview and a build at home tell nothing.
   customFields: {
     version:
-      process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_GIT_COMMIT_SHA : undefined,
+      process.env.VERCEL_ENV === 'production' && process.env.REFLEX_URL
+        ? process.env.VERCEL_GIT_COMMIT_SHA
+        : undefined,
   },
   clientModules: ['./src/clientModules/visits.ts'],
 
