@@ -5,6 +5,8 @@ import type { FitFiles } from '@site/src/domain/diving/fit/FitFiles'
 import type { FitMessages } from '@site/src/domain/diving/fit/FitMessages'
 import { detectVendor, type FitVendor } from '@site/src/domain/diving/fit/FitVendor'
 import { SsiDive } from '@site/src/domain/diving/ssi/SsiDive'
+import { Visits } from '@site/src/domain/visits/Visits'
+import { toolOf } from '@site/src/domain/visits/vocabulary'
 import Image from '@site/src/theme/IdealImage'
 import ToolPage from '@theme/ToolPage/ToolPage'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -131,6 +133,7 @@ const FitToSsiDiveLogHelper = ({
 
         for (const result of files) {
           if (result.error) {
+            Visits.error(result.error)
             nextProblems.push(`${result.name}: ${result.error.message}`)
             continue
           }
@@ -150,10 +153,12 @@ const FitToSsiDiveLogHelper = ({
               isVendorMismatch: detected !== 'unknown' && detected !== vendor,
             })
           } catch (error) {
+            Visits.error(error)
             nextProblems.push(`${name}: ${messageOf(error)}`)
           }
         }
       } catch (error) {
+        Visits.error(error)
         nextProblems.push(messageOf(error))
       } finally {
         files.reset()
@@ -168,7 +173,11 @@ const FitToSsiDiveLogHelper = ({
       setProblems(nextProblems)
       setNotices(nextNotices)
 
-      if (newDives.length >= 1) notify.success(`${plural(newDives.length, 'dive')} parsed`)
+      if (newDives.length >= 1) {
+        const tool = toolOf(`${vendor}-to-ssi-dive-log-helper`)
+        if (tool) Visits.event('tool', 'used', tool)
+        notify.success(`${plural(newDives.length, 'dive')} parsed`)
+      }
     },
     [files, notify, vendor],
   )

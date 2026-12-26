@@ -1,5 +1,6 @@
 import Link from '@docusaurus/Link'
 import React from 'react'
+import { Visits } from '../../../domain/visits/Visits'
 import type { Chapter, ContentsEntry } from '../chapters'
 import styles from './BookSpread.module.css'
 
@@ -9,6 +10,7 @@ const Entry = ({ entry }: { entry: ContentsEntry }): React.JSX.Element => (
       to={entry.href}
       className={entry.picture && `${styles.print} ${styles.drawing}`}
       {...(entry.external && { target: '_blank', rel: 'noreferrer' })}
+      onClick={() => entry.product && Visits.event('product', 'opened', entry.product)}
     >
       {entry.picture && <img {...entry.picture} alt="" />}
       {entry.title}

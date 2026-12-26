@@ -18,6 +18,13 @@ export default {
   onBrokenLinks: 'throw',
   favicon: 'images/icons/favicon.ico',
 
+  // The commit that visitors see. A preview and a build at home have none, and tell of no visit.
+  customFields: {
+    version:
+      process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_GIT_COMMIT_SHA : undefined,
+  },
+  clientModules: ['./src/clientModules/visits.ts'],
+
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'webbertakken', // Usually your GitHub org/username.

@@ -1,3 +1,4 @@
+import CountingSwitch from '@site/src/components/CountingSwitch/CountingSwitch'
 import Layout from '@theme/Layout'
 import React from 'react'
 
@@ -20,6 +21,11 @@ const Privacy = (): React.ReactElement => {
               </h2>
               <ul className="list-inside list-disc space-y-3">
                 <li>
+                  <strong>Visits</strong> &mdash; We count visits ourselves, without knowing whose
+                  they are. <a href="#how-visits-are-counted">How that works</a> is below, with a
+                  switch to turn it off.
+                </li>
+                <li>
                   <strong>Analytics</strong> &mdash; We use Google Analytics, loaded through Google
                   Tag Manager, to understand how the site is used. This includes pages visited, time
                   on site, and general device/browser info. We do not track any personally
@@ -31,10 +37,43 @@ const Privacy = (): React.ReactElement => {
                   sent to Algolia.
                 </li>
                 <li>
-                  <strong>Cookies</strong> &mdash; We use cookies for preferences. Google Analytics
-                  may set analytics cookies.
+                  <strong>Cookies</strong> &mdash; We use cookies for preferences, and one to count
+                  visits. Google Analytics may set analytics cookies.
                 </li>
               </ul>
+            </section>
+
+            <section>
+              <h2
+                id="how-visits-are-counted"
+                className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white"
+              >
+                How visits are counted
+              </h2>
+              <ul className="list-inside list-disc space-y-3">
+                <li>
+                  Your browser carries one cookie with three dates: the day of your last visit, the
+                  month of your first, and since when you came every month. It holds no number or
+                  name, so it looks the same as that of many others.
+                </li>
+                <li>
+                  From those dates our server works out one word, such as &ldquo;new&rdquo; or
+                  &ldquo;returning&rdquo;, and adds one to a count. The dates themselves are not
+                  kept.
+                </li>
+                <li>
+                  We also count which tools are used, which posts are read to the end, and which of
+                  my products are opened from here. Nothing that you type or upload is sent.
+                </li>
+                <li>
+                  When something breaks, we are told in which part of the site, in which browser, on
+                  which line of our code, and which known error it was.
+                </li>
+                <li>
+                  Your IP address is used for a minute, to stop floods. It is never written down.
+                </li>
+              </ul>
+              <CountingSwitch />
             </section>
 
             <section>
@@ -90,7 +129,7 @@ const Privacy = (): React.ReactElement => {
 
             <section>
               <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white">Changes</h2>
-              <p>We may update this policy. Last updated: October 2026.</p>
+              <p>We may update this policy. Last updated: December 2026.</p>
             </section>
           </div>
         </div>
