@@ -1,6 +1,7 @@
 import { SmallAddress } from 'reflex-site'
-// Vercel runs this file as it is, so the name of the other one needs its ending.
-import { visitorAddress } from '../src/domain/visits/visitorAddress.js'
+// Vercel runs both files as they are, so the name of the other one needs its ending. The package.json
+// beside them says that they are modules, for its servers do not find that out by themselves.
+import { visitorAddress } from './_visitorAddress.js'
 
 const { REFLEX_URL, REFLEX_SITE_KEY } = process.env
 

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { visitorAddress } from './visitorAddress'
+import { visitorAddress } from './_visitorAddress'
 
 const from = (caller: string, visitor?: string) =>
   visitorAddress(
