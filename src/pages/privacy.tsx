@@ -22,8 +22,14 @@ const Privacy = (): React.ReactElement => {
               <ul className="list-inside list-disc space-y-3">
                 <li>
                   <strong>Visits</strong> &mdash; We count visits ourselves, without knowing whose
-                  they are. <a href="#how-visits-are-counted">How that works</a> is below, with a
-                  switch to turn it off.
+                  they are.{' '}
+                  <a
+                    href="#how-visits-are-counted"
+                    className="font-medium text-pink underline hover:text-pink-dark"
+                  >
+                    How that works
+                  </a>{' '}
+                  is below, with a switch to turn it off.
                 </li>
                 <li>
                   <strong>Analytics</strong> &mdash; We use Google Analytics, loaded through Google
