@@ -5,6 +5,7 @@ import type { Config } from '@docusaurus/types'
 import { themes } from 'prism-react-renderer'
 import fontsPlugin from './src/plugins/fonts.cjs'
 import frontmatterImageProcessorPlugin from './src/plugins/frontmatter-image-processor'
+import sourceMapsPlugin from './src/plugins/source-maps.cjs'
 import tailwindPlugin from './src/plugins/tailwind-config.cjs'
 
 // Errors that are actually in plugins may be hidden if stacktrace only shows 10 lines.
@@ -50,6 +51,7 @@ export default {
   plugins: [
     fontsPlugin,
     tailwindPlugin,
+    sourceMapsPlugin,
     frontmatterImageProcessorPlugin,
     ['docusaurus-plugin-sass', {}],
     [
