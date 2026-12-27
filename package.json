@@ -6,7 +6,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "dev": "node scripts/ensure-husky.mjs && docusaurus start",
-    "build": "docusaurus build && yarn security-check",
+    "build": "docusaurus build && node scripts/hand-over-to-reflex.mjs && yarn security-check",
     "security-check": "vitest run --config vitest.config.post-build.mts --reporter=verbose",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -55,6 +55,7 @@
     "@mdx-js/react": "^3.1.1",
     "@types/dedent": "^1.0.0",
     "@types/react-dom": "^19",
+    "@webbertakken/reflex": "file:./vendor/webbertakken-reflex-0.1.0.tgz",
     "canvas": "^3.2.3",
     "clsx": "^2.1.1",
     "css-what": "^8.1.0",

@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { fireEvent } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { Visits } from '../../../domain/visits/Visits'
 import { renderWithProviders, screen, within } from '../../../test/test-utils'
 import { chapters } from '../chapters'
 import BookSpread from './BookSpread'
@@ -11,6 +13,16 @@ describe('BookSpread', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: "Hi, I'm Webber." })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Portrait of Webber/ })).toBeInTheDocument()
+  })
+
+  it('counts which product is opened, and no other link', () => {
+    const event = vi.spyOn(Visits, 'event')
+    renderSpread()
+
+    fireEvent.click(screen.getByRole('link', { name: /^Minis\.gg/ }))
+    fireEvent.click(screen.getByRole('link', { name: 'Tools' }))
+
+    expect(event.mock.calls).toEqual([['product', 'opened', 'minis']])
   })
 
   it('tells how Webber learns, in order', () => {

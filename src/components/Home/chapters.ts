@@ -1,3 +1,5 @@
+import type { Product } from '../../domain/visits/vocabulary'
+
 /** A picture of an entry, stored in `static`, at one and two times its shown size. */
 export type Picture = {
   readonly src: string
@@ -15,6 +17,8 @@ export type ContentsEntry = {
   /** Shows the entry as a picture instead of a line. */
   readonly picture?: Picture
   readonly external?: boolean
+  /** The product that it leads to, by which it is counted. */
+  readonly product?: Product
 }
 
 export type Chapter = {
@@ -45,19 +49,33 @@ export const chapters: ReadonlyArray<Chapter> = [
   {
     title: 'Things I made',
     entries: [
-      { title: 'Minis.gg', href: 'https://minis.gg', note: 'play with friends', external: true },
+      {
+        title: 'Minis.gg',
+        href: 'https://minis.gg',
+        note: 'play with friends',
+        external: true,
+        product: 'minis',
+      },
       {
         title: 'docs.nu',
         href: 'https://docs.nu',
         note: 'write and draw together',
         external: true,
+        product: 'docs',
       },
-      { title: 'GameCI', href: 'https://game.ci', note: 'open source game builds', external: true },
+      {
+        title: 'GameCI',
+        href: 'https://game.ci',
+        note: 'open source game builds',
+        external: true,
+        product: 'gameci',
+      },
       {
         title: 'citymap',
         href: 'https://webbertakken.github.io/citymap/',
         note: 'see code as a city',
         external: true,
+        product: 'citymap',
       },
       { title: 'Tools', href: '/tools', note: 'small online helpers' },
     ],

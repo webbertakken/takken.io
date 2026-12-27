@@ -5,7 +5,9 @@ import type { Config } from '@docusaurus/types'
 import { themes } from 'prism-react-renderer'
 import fontsPlugin from './src/plugins/fonts.cjs'
 import frontmatterImageProcessorPlugin from './src/plugins/frontmatter-image-processor'
+import sourceMapsPlugin from './src/plugins/source-maps.cjs'
 import tailwindPlugin from './src/plugins/tailwind-config.cjs'
+import vocabularyPlugin from './src/plugins/vocabulary'
 
 // Errors that are actually in plugins may be hidden if stacktrace only shows 10 lines.
 Error.stackTraceLimit = 20
@@ -17,6 +19,15 @@ export default {
   baseUrl: '/',
   onBrokenLinks: 'throw',
   favicon: 'images/icons/favicon.ico',
+
+  // The commit that visitors see, once there is a Reflex to tell. A preview and a build at home tell nothing.
+  customFields: {
+    version:
+      process.env.VERCEL_ENV === 'production' && process.env.REFLEX_URL
+        ? process.env.VERCEL_GIT_COMMIT_SHA
+        : undefined,
+  },
+  clientModules: ['./src/clientModules/visits.ts'],
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -43,6 +54,8 @@ export default {
   plugins: [
     fontsPlugin,
     tailwindPlugin,
+    sourceMapsPlugin,
+    vocabularyPlugin,
     frontmatterImageProcessorPlugin,
     ['docusaurus-plugin-sass', {}],
     [
