@@ -1,4 +1,4 @@
-import { SmallAddress } from 'reflex-site'
+import { SmallAddress } from '@webbertakken/reflex/site'
 // Vercel runs both files as they are, so the name of the other one needs its ending. The package.json
 // beside them says that they are modules, for its servers do not find that out by themselves.
 import { visitorAddress } from './_visitorAddress.js'

@@ -9,7 +9,7 @@ const telling = {
 }
 const tellReflex = vi.fn<(told: { version: string; path: string }) => typeof telling>()
 
-vi.mock('reflex-site/page', async (original) => ({
+vi.mock('@webbertakken/reflex/page', async (original) => ({
   ...(await original<object>()),
   tellReflex: (told: { version: string; path: string }) => tellReflex(told),
 }))

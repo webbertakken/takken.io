@@ -1,4 +1,4 @@
-import { SiteVocabulary } from 'reflex-site/page'
+import { SiteVocabulary } from '@webbertakken/reflex/page'
 
 /** The words that Webber's own tools say when a dive cannot be converted. */
 const dives = [

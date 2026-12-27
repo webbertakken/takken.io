@@ -1,4 +1,4 @@
-import { tellReflex } from 'reflex-site/page'
+import { tellReflex } from '@webbertakken/reflex/page'
 import { vocabularyOf } from './vocabulary'
 
 /** Whether this browser is counted: not here is a build that counts nobody. */
