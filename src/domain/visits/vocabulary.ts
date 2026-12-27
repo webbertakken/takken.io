@@ -4,8 +4,8 @@ import { SiteVocabulary } from '@webbertakken/reflex/page'
 const dives = [
   { words: 'Unable to parse FIT file', owner: 'user' },
   { words: 'Integrity check failed', owner: 'user' },
-  { words: 'No session data available', owner: 'product' },
-  { words: 'Unsupported sport [sport]', owner: 'product' },
+  { words: 'No session data available', owner: 'project' },
+  { words: 'Unsupported sport [sport]', owner: 'project' },
 ] as const
 
 /** What visitors take along from this site. That a page was opened is told by itself. */
