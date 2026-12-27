@@ -21,9 +21,10 @@ export const handoverFor = ({ VERCEL_ENV, VERCEL_GIT_COMMIT_SHA, REFLEX_URL, REF
   }
 }
 
-const reflex = (env) => (command) => {
+const reflex = (env, folder) => (command) => {
   const { status } = spawnSync('reflex', command, {
-    env: { ...process.env, ...env },
+    cwd: folder,
+    env,
     stdio: 'inherit',
     timeout: 120_000,
   })
@@ -34,20 +35,23 @@ const reflex = (env) => (command) => {
  * Tells Reflex what this release may say and where its lines come from, and takes the source maps
  * out of what is served. A Reflex that is away holds no release up.
  */
-const handOver = () => {
-  const { skipped, env, commands = [] } = handoverFor(process.env)
+export const handOver = (environment, folder) => {
+  const { skipped, env, commands = [] } = handoverFor(environment)
   if (skipped) console.log(`Nothing is handed over to Reflex: ${skipped}.`)
 
-  const failed = commands.filter((command) => !reflex(env)(command)).map(([name]) => name)
+  const takes = reflex({ ...environment, ...env }, folder)
+  const failed = commands.filter((command) => !takes(command)).map(([name]) => name)
   if (failed.length > 0) {
     console.error(
       `Reflex did not take: ${failed.join(', ')}. This release tells it less than it could.`,
     )
   }
 
-  const maps = globSync('build/**/*.map')
-  for (const map of maps) rmSync(map)
+  const maps = globSync('build/**/*.map', { cwd: folder })
+  for (const map of maps) rmSync(path.join(folder, map))
   console.log(`${maps.length} source maps are not served.`)
 }
 
-if (import.meta.url === pathToFileURL(path.resolve(process.argv[1] ?? '')).href) handOver()
+if (import.meta.url === pathToFileURL(path.resolve(process.argv[1] ?? '')).href) {
+  handOver(process.env, process.cwd())
+}
