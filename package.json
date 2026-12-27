@@ -6,7 +6,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "dev": "node scripts/ensure-husky.mjs && docusaurus start",
-    "build": "docusaurus build && yarn security-check",
+    "build": "docusaurus build && node scripts/hand-over-to-reflex.mjs && yarn security-check",
     "security-check": "vitest run --config vitest.config.post-build.mts --reporter=verbose",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
