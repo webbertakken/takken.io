@@ -45,6 +45,46 @@ describe('CountingSwitch', () => {
     expect(theSwitch()).toBeChecked()
   })
 
+  it('believes how it stands now over an answer that never came', async () => {
+    turn.mockResolvedValue(false)
+    standing.mockResolvedValueOnce('on').mockResolvedValue('off')
+    render(<CountingSwitch />)
+    await screen.findByText('This browser is counted.')
+
+    fireEvent.click(theSwitch())
+
+    await screen.findByText('This browser is not counted.')
+    expect(theSwitch()).not.toBeChecked()
+  })
+
+  it('claims nothing about a choice when it cannot find out how it stands', async () => {
+    turn.mockResolvedValue(false)
+    standing.mockResolvedValueOnce('on').mockResolvedValue('not known')
+    render(<CountingSwitch />)
+    await screen.findByText('This browser is counted.')
+
+    fireEvent.click(theSwitch())
+
+    const status = await screen.findByText(/could not find out/)
+    expect(status).toHaveTextContent(/^We could not find out whether this browser is counted\.$/)
+  })
+
+  it('takes one choice at a time', async () => {
+    const answers: ((isDone: boolean) => void)[] = []
+    turn.mockImplementation(() => new Promise((answer) => answers.push(answer)))
+    render(<CountingSwitch />)
+    await screen.findByText('This browser is counted.')
+
+    fireEvent.click(theSwitch())
+    fireEvent.click(theSwitch())
+    expect(turn).toHaveBeenCalledTimes(1)
+
+    answers[0]?.(true)
+    await screen.findByText('This browser is not counted.')
+    fireEvent.click(theSwitch())
+    expect(turn).toHaveBeenLastCalledWith('on')
+  })
+
   it('cannot be used where nothing is counted', async () => {
     standing.mockResolvedValue('not here')
     render(<CountingSwitch />)

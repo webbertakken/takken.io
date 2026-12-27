@@ -1,5 +1,5 @@
 import { type Standing, Visits } from '@site/src/domain/visits/Visits'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 type State = Standing | 'asking'
 
@@ -15,6 +15,8 @@ const words: Record<State, string> = {
 const CountingSwitch = (): React.JSX.Element => {
   const [state, setState] = useState<State>('asking')
   const [hasFailed, setHasFailed] = useState(false)
+  /** One choice at a time, or a late answer to the first would be shown over the second. */
+  const isTurning = useRef(false)
 
   const ask = useCallback(async (): Promise<void> => {
     setState('asking')
@@ -25,11 +27,14 @@ const CountingSwitch = (): React.JSX.Element => {
 
   const isOn = state === 'on'
   const turn = async (): Promise<void> => {
+    if (isTurning.current) return
+    isTurning.current = true
+
     const to = isOn ? 'off' : 'on'
-    const isDone = await Visits.turn(to)
-    setHasFailed(!isDone)
-    if (isDone) setState(to)
-    else await ask()
+    const stands = (await Visits.turn(to)) ? to : await Visits.standing()
+    setState(stands)
+    setHasFailed(stands !== to && stands !== 'not known')
+    isTurning.current = false
   }
 
   return (
