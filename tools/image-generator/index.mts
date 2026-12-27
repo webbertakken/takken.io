@@ -61,7 +61,7 @@ class TakkenImageGenerator {
   private fontPath: string
 
   constructor() {
-    this.fontPath = join(__dirname, '..', 'fonts')
+    this.fontPath = join(import.meta.dirname, '..', 'fonts')
     this.registerFonts()
   }
 
@@ -1705,7 +1705,7 @@ Examples:
 }
 
 // Run if called directly
-if (require.main === module) {
+if (import.meta.main) {
   main().catch(console.error)
 }
 

@@ -69,3 +69,6 @@ package-lock.json
 
 # Impeccable decision sketches and comps (disposable)
 .impeccable/mocks/
+
+# What the last typecheck found
+*.tsbuildinfo

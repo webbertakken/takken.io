@@ -57,7 +57,7 @@ yarn image terminal demo/terminal.png "npm install"
 The generator can be imported and used programmatically:
 
 ```typescript
-import { TakkenImageGenerator } from './tools/image-generator/index.ts'
+import { TakkenImageGenerator } from './tools/image-generator/index.mts'
 
 const generator = new TakkenImageGenerator()
 const chartData = [['Label', 100, 'green']]
