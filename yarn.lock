@@ -6942,12 +6942,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@webbertakken/reflex@file:./vendor/webbertakken-reflex-0.1.0.tgz::locator=takken-io%40workspace%3A.":
-  version: 0.1.0
-  resolution: "@webbertakken/reflex@file:./vendor/webbertakken-reflex-0.1.0.tgz#./vendor/webbertakken-reflex-0.1.0.tgz::hash=6df2b1&locator=takken-io%40workspace%3A."
+"@webbertakken/reflex@file:./vendor/webbertakken-reflex-0.2.0.tgz::locator=takken-io%40workspace%3A.":
+  version: 0.2.0
+  resolution: "@webbertakken/reflex@file:./vendor/webbertakken-reflex-0.2.0.tgz#./vendor/webbertakken-reflex-0.2.0.tgz::hash=674334&locator=takken-io%40workspace%3A."
   bin:
     reflex: reflex.js
-  checksum: 10/a3106038934b97e852d1a3051919c533c5ebd9bb69bef4d8d8a18cfd86bf7218639286e8394ae1b16fd640224277277b03491d66983f182a6d249a4ac7145fac
+  checksum: 10/a9aec67798ba9e69412dc30cd257ebebd17188455ee2cf6d8e9a1c22aa2eff551dacacf90bceffca66ae13b9eaa8c1b8d92ccdface429281586bbed09d7a4a43
   languageName: node
   linkType: hard
 
@@ -17201,7 +17201,7 @@ __metadata:
     "@types/react-dom": "npm:^19"
     "@typescript/native-preview": "npm:7.0.0-dev.20260707.2"
     "@vitest/coverage-v8": "npm:^5"
-    "@webbertakken/reflex": "file:./vendor/webbertakken-reflex-0.1.0.tgz"
+    "@webbertakken/reflex": "file:./vendor/webbertakken-reflex-0.2.0.tgz"
     canvas: "npm:^3.2.3"
     clsx: "npm:^2.1.1"
     cross-env: "npm:^10"

@@ -55,7 +55,7 @@
     "@mdx-js/react": "^3.1.1",
     "@types/dedent": "^1.0.0",
     "@types/react-dom": "^19",
-    "@webbertakken/reflex": "file:./vendor/webbertakken-reflex-0.1.0.tgz",
+    "@webbertakken/reflex": "file:./vendor/webbertakken-reflex-0.2.0.tgz",
     "canvas": "^3.2.3",
     "clsx": "^2.1.1",
     "css-what": "^8.1.0",

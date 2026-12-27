@@ -10,13 +10,13 @@ export const handoverFor = ({ VERCEL_ENV, VERCEL_GIT_COMMIT_SHA, REFLEX_URL, REF
     return { skipped: 'REFLEX_URL, REFLEX_KEY or the commit is not set' }
   }
   const { origin, pathname } = new URL(REFLEX_URL)
-  const product = pathname.slice(1)
+  const project = pathname.slice(1)
   return {
-    // The site tells its own product at Reflex, and the command asks Reflex itself.
+    // The site tells its own project at Reflex, and the command asks Reflex itself.
     env: { REFLEX_URL: origin, REFLEX_KEY },
     commands: [
-      ['vocabulary', product, '.docusaurus/vocabulary.json'],
-      ['maps', product, VERCEL_GIT_COMMIT_SHA, 'build'],
+      ['vocabulary', project, '.docusaurus/vocabulary.json'],
+      ['maps', project, VERCEL_GIT_COMMIT_SHA, 'build'],
     ],
   }
 }
