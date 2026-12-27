@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Standing } from '../../domain/visits/Visits'
@@ -83,6 +83,24 @@ describe('CountingSwitch', () => {
     await screen.findByText('This browser is not counted.')
     fireEvent.click(theSwitch())
     expect(turn).toHaveBeenLastCalledWith('on')
+  })
+
+  it('takes no other choice while it finds out what became of one', async () => {
+    const answers: ((stands: Standing) => void)[] = []
+    turn.mockResolvedValue(false)
+    standing
+      .mockResolvedValueOnce('on')
+      .mockImplementation(() => new Promise((answer) => answers.push(answer)))
+    render(<CountingSwitch />)
+    await screen.findByText('This browser is counted.')
+
+    fireEvent.click(theSwitch())
+    await waitFor(() => expect(answers).toHaveLength(1))
+    fireEvent.click(theSwitch())
+    expect(turn).toHaveBeenCalledTimes(1)
+
+    answers[0]?.('off')
+    await screen.findByText('This browser is not counted.')
   })
 
   it('cannot be used where nothing is counted', async () => {
