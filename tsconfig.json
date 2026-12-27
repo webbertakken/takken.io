@@ -1,7 +1,7 @@
 {
   // This file is not used in compilation. It is here just for a nice editor experience.
   // We previously extended `@docusaurus/tsconfig` but it sets `baseUrl`, which
-  // tsgo (TypeScript 7 native preview) has removed. Settings are inlined here
+  // TypeScript 7 has removed. Settings are inlined here
   // so we control them directly.
   "compilerOptions": {
     "allowJs": true,
