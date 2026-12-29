@@ -7,13 +7,19 @@ import { SAXParser } from 'parse5-sax-parser'
 export const holdsALinkInALink = (html: string): boolean => {
   let open = 0
   let deepest = 0
+  let drawings = 0
 
   const parser = new SAXParser()
-  parser.on('startTag', ({ tagName }) => {
-    if (tagName === 'a') deepest = Math.max(deepest, ++open)
+  parser.on('startTag', ({ tagName, selfClosing }) => {
+    if (tagName === 'svg' && !selfClosing) drawings += 1
+    if (tagName !== 'a') return
+    deepest = Math.max(deepest, open + 1)
+    // A slash closes a tag within a drawing only; HTML ignores it.
+    if (!(selfClosing && drawings > 0)) open += 1
   })
   parser.on('endTag', ({ tagName }) => {
-    if (tagName === 'a') open -= 1
+    if (tagName === 'svg') drawings = Math.max(0, drawings - 1)
+    if (tagName === 'a') open = Math.max(0, open - 1)
   })
   parser.end(html)
 
