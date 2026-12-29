@@ -47,10 +47,10 @@ describe('askAgain', () => {
   it('gives up after the third time, with what went wrong', async () => {
     const { runtime, fetching } = losing(3)
 
-    const piece = expect(runtime.e('6954')).rejects.toBe(lost)
+    const outcome = runtime.e('6954').catch((error: unknown) => error)
     await vi.advanceTimersByTimeAsync(3000)
 
-    await piece
+    await expect(outcome).resolves.toBe(lost)
     expect(fetching).toHaveBeenCalledTimes(3)
   })
 
