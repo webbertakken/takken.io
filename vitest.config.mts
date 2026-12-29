@@ -19,6 +19,10 @@ export default defineConfig({
         import.meta.dirname,
         './src/test/mocks/theme-original-ideal-image.tsx',
       ),
+      '@theme-original/TOCItems': path.resolve(
+        import.meta.dirname,
+        './src/test/mocks/theme-original-toc-items.tsx',
+      ),
       '@docusaurus/ErrorBoundary': path.resolve(
         import.meta.dirname,
         './src/test/mocks/docusaurus-error-boundary.tsx',

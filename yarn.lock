@@ -13763,6 +13763,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"parse5-sax-parser@npm:^8.0.0":
+  version: 8.0.1
+  resolution: "parse5-sax-parser@npm:8.0.1"
+  dependencies:
+    parse5: "npm:^8.1.1"
+  checksum: 10/13dd968e76dcc6e84e124c8ab6a693af742ed36819388ff7490dc732e473547c8cb34819aad705e333df6c3d84d320d56627a6d9e4f0c807541181b9ee839e00
+  languageName: node
+  linkType: hard
+
 "parse5@npm:^8.0.1, parse5@npm:^8.1.0, parse5@npm:^8.1.1":
   version: 8.1.1
   resolution: "parse5@npm:8.1.1"
@@ -16973,6 +16982,7 @@ __metadata:
     node-fetch: "npm:3"
     oxfmt: "npm:^0.83.0"
     oxlint: "npm:^1.61.0"
+    parse5-sax-parser: "npm:^8.0.0"
     prettier: "npm:^3.8.3"
     prism-react-renderer: "npm:^2.4.1"
     qrcode.react: "npm:^4.2.0"
