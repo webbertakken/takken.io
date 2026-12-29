@@ -27,7 +27,7 @@ export default {
         ? process.env.VERCEL_GIT_COMMIT_SHA
         : undefined,
   },
-  clientModules: ['./src/clientModules/visits.ts'],
+  clientModules: ['./src/clientModules/pieces.ts', './src/clientModules/visits.ts'],
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
