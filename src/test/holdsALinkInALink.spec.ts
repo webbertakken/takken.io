@@ -9,6 +9,10 @@ describe('holdsALinkInALink', () => {
     ['one after a tag in an attribute', '<div title="</a>"></div><a><a>two</a></a>'],
     ['one after a closing tag too many', '</a><a><a>two</a></a>'],
     ['one after a slash that HTML ignores', '<a href="#one" /><a href="#two">two</a>'],
+    [
+      'one in the HTML that a drawing holds',
+      '<svg><foreignObject><a href="#one" /><a href="#two">two</a></foreignObject></svg>',
+    ],
   ])('finds %s', (_, html) => {
     expect(holdsALinkInALink(html)).toBe(true)
   })
