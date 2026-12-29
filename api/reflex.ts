@@ -9,7 +9,19 @@ const answer = REFLEX_URL
   ? SmallAddress.of({ reflex: REFLEX_URL, key: REFLEX_SITE_KEY ?? null, path: '/api/reflex' })
   : async () => new Response('Nothing is counted here.', { status: 404 })
 
+/**
+ * Fetchers of Google that name themselves neither bot nor crawler, so the package takes them for
+ * people. They render a page without all of its files, which breaks it for no visitor.
+ */
+const UNSAID_ROBOT = /GoogleOther|Google-InspectionTool/
+
+const isUnsaidRobot = ({ headers, method }: Request): boolean =>
+  method === 'POST' && UNSAID_ROBOT.test(headers.get('user-agent') ?? '')
+
 /** Where the pages tell of a visit. It passes that on, and never where it came from. */
 export default {
-  fetch: (request: Request): Promise<Response> => answer(request, visitorAddress(request.headers)),
+  fetch: async (request: Request): Promise<Response> =>
+    isUnsaidRobot(request)
+      ? new Response(null, { status: 204 })
+      : answer(request, visitorAddress(request.headers)),
 }
