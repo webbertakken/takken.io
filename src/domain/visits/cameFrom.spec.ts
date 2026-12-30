@@ -17,17 +17,7 @@ describe('who sent somebody here', () => {
         'https://chatgpt.com/',
         'android-app://com.google.android.googlequicksearchbox/',
       ].map(from),
-    ).toEqual([
-      'Google',
-      'Google',
-      'Gemini',
-      'Bing',
-      'GitHub',
-      'Reddit',
-      'X',
-      'ChatGPT',
-      'Another site',
-    ])
+    ).toEqual(['Google', 'Google', 'Gemini', 'Bing', 'GitHub', 'Reddit', 'X', 'ChatGPT', 'Google'])
   })
 
   it('is another site when nobody knows it, and never by its address', () => {

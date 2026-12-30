@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { senderOf } from './cameFrom'
 import { namesOf, titleIn } from './names'
 import { vocabularyOf } from './vocabulary'
 
@@ -33,6 +34,14 @@ describe('the names of a page', () => {
 })
 
 describe('the names of the events', () => {
+  it('say Direct of whoever came by no site that says so', () => {
+    const { names } = namesOf([])
+
+    expect(names.find(({ name }) => name === 'Direct')?.events).toEqual([
+      ['arrival', 'from', senderOf('', 'takken.io')],
+    ])
+  })
+
   it('are for events that the site may tell, and each group holds names that are there', () => {
     const { names, groups } = namesOf([])
     const pages = ['garmin', 'suunto'].map((vendor) => `/tools/${vendor}-to-ssi-dive-log-helper/`)
