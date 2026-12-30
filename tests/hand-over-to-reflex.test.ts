@@ -19,6 +19,7 @@ describe('what a release hands over to Reflex', () => {
         ['vocabulary', 'a-site', '.docusaurus/vocabulary.json'],
         ['maps', 'a-site', 'a1b2c3', 'build'],
       ],
+      names: { to: 'https://reflex.example/a-site/names', from: '.docusaurus/names.json' },
     })
   })
 
@@ -46,6 +47,9 @@ describe('handing a release over', () => {
   beforeEach(() => {
     folder = mkdtempSync(path.join(tmpdir(), 'hand-over-'))
     mkdirSync(at('build/assets'), { recursive: true })
+    mkdirSync(at('.docusaurus'))
+    writeFileSync(at('.docusaurus/names.json'), '{"names":[]}')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('taken')))
     writeFileSync(at('build/assets/main.js'), '')
     writeFileSync(at('build/assets/main.js.map'), '')
     vi.spyOn(console, 'log').mockReturnValue()
@@ -54,34 +58,56 @@ describe('handing a release over', () => {
 
   afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
     rmSync(folder, { recursive: true })
   })
 
-  it('tells Reflex both, and serves no source map', () => {
-    handOver(reflexThatRefuses('nothing'), folder)
+  it('tells Reflex both, and serves no source map', async () => {
+    await handOver(reflexThatRefuses('nothing'), folder)
 
     expect(readFileSync(at('asked'), 'utf8').split('\n')).toEqual([
       'https://reflex.example vocabulary a-site .docusaurus/vocabulary.json',
       'https://reflex.example maps a-site a1b2c3 build',
       '',
     ])
+    expect(fetch).toHaveBeenCalledWith(
+      'https://reflex.example/a-site/names',
+      expect.objectContaining({
+        method: 'PUT',
+        body: '{"names":[]}',
+        headers: expect.objectContaining({ authorization: 'Bearer a key' }),
+      }),
+    )
     expect(console.error).not.toHaveBeenCalled()
     expect(existsSync(at('build/assets/main.js.map'))).toBe(false)
     expect(existsSync(at('build/assets/main.js'))).toBe(true)
   })
 
-  it('goes on when Reflex refuses something, and says what', () => {
-    handOver(reflexThatRefuses('vocabulary'), folder)
+  it('goes on when Reflex refuses something, and says what', async () => {
+    await handOver(reflexThatRefuses('vocabulary'), folder)
 
     expect(readFileSync(at('asked'), 'utf8')).toContain('maps a-site')
     expect(console.error).toHaveBeenCalledWith(expect.stringContaining('did not take: vocabulary.'))
     expect(existsSync(at('build/assets/main.js.map'))).toBe(false)
   })
 
-  it('asks nothing for a build that is no release, and still serves no source map', () => {
-    handOver({ ...reflexThatRefuses('nothing'), VERCEL_ENV: 'preview' }, folder)
+  it.each([
+    ['refuses them', () => Promise.resolve(new Response('no such event', { status: 400 }))],
+    ['is away', () => Promise.reject(new Error('no such event'))],
+  ])('goes on without names when Reflex %s, and says why', async (_, answer) => {
+    vi.stubGlobal('fetch', vi.fn(answer))
+    await handOver(reflexThatRefuses('nothing'), folder)
+
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('no such event'))
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('did not take: names.'))
+    expect(existsSync(at('build/assets/main.js.map'))).toBe(false)
+  })
+
+  it('asks nothing for a build that is no release, and still serves no source map', async () => {
+    await handOver({ ...reflexThatRefuses('nothing'), VERCEL_ENV: 'preview' }, folder)
 
     expect(existsSync(at('asked'))).toBe(false)
+    expect(fetch).not.toHaveBeenCalled()
     expect(console.log).toHaveBeenCalledWith(expect.stringContaining('this build is no release'))
     expect(existsSync(at('build/assets/main.js.map'))).toBe(false)
   })

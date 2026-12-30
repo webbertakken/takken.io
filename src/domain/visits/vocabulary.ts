@@ -1,4 +1,5 @@
 import { SiteVocabulary } from '@webbertakken/reflex/page'
+import { senders } from './cameFrom'
 
 /** The words that Webber's own tools say when a dive cannot be converted. */
 const dives = [
@@ -10,7 +11,10 @@ const dives = [
 
 /** What visitors take along from this site. That a page was opened is told by itself. */
 const events = {
+  arrival: { from: senders },
   tool: {
+    given: ['garmin-to-ssi-dive-log-helper', 'suunto-to-ssi-dive-log-helper'],
+    refused: ['garmin-to-ssi-dive-log-helper', 'suunto-to-ssi-dive-log-helper'],
     used: [
       'comma-separator',
       'garmin-to-ssi-dive-log-helper',
@@ -87,6 +91,8 @@ export const vocabularyOf = (pages: readonly string[]) =>
 
 type Words = typeof events
 export type Tool = Words['tool']['used'][number]
+/** A tool that takes a file of dives. */
+export type DiveTool = Words['tool']['given'][number]
 export type Post = Words['post']['read'][number]
 export type Product = Words['product']['opened'][number]
 

@@ -6,7 +6,6 @@ import type { FitMessages } from '@site/src/domain/diving/fit/FitMessages'
 import { detectVendor, type FitVendor } from '@site/src/domain/diving/fit/FitVendor'
 import { SsiDive } from '@site/src/domain/diving/ssi/SsiDive'
 import { Visits } from '@site/src/domain/visits/Visits'
-import { toolOf } from '@site/src/domain/visits/vocabulary'
 import Image from '@site/src/theme/IdealImage'
 import ToolPage from '@theme/ToolPage/ToolPage'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -35,7 +34,7 @@ export interface FitToSsiDiveLogHelperProps {
   /** Lower-case vendor noun used in the "Upload your <vendor> .fit" line. */
   vendorNoun: string
   /** The vendor this tool is built for; other vendors trigger a mismatch notice. */
-  vendor: FitVendor
+  vendor: Exclude<FitVendor, 'unknown'>
   /** Builds the vendor-specific file collector for the chosen files. */
   createFiles: () => FitFiles<Dive>
   /** `require()`d export-instructions image for the IdealImage component. */
@@ -173,9 +172,15 @@ const FitToSsiDiveLogHelper = ({
       setProblems(nextProblems)
       setNotices(nextNotices)
 
+      const tool = `${vendor}-to-ssi-dive-log-helper` as const
+      // Files that were here already say nothing of whether it works.
+      if (newDives.length + nextProblems.length >= 1) {
+        Visits.event('tool', 'given', tool)
+        if (newDives.length >= 1) Visits.event('tool', 'used', tool)
+        else Visits.event('tool', 'refused', tool)
+      }
+
       if (newDives.length >= 1) {
-        const tool = toolOf(`${vendor}-to-ssi-dive-log-helper`)
-        if (tool) Visits.event('tool', 'used', tool)
         notify.success(`${plural(newDives.length, 'dive')} parsed`)
       }
     },
