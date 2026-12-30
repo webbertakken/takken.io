@@ -97,6 +97,9 @@ export type Titled = { readonly path: string; readonly title: string }
 /** A home page has the name of the site, and that of a part the name of the part: Reflex knows both. */
 const hasOwnName = ({ path }: Titled): boolean => path.split('/').filter(Boolean).length > 1
 
+/** Where somebody sees what changed between two releases, which are commits at Reflex. */
+const CHANGES_AT = 'https://github.com/webbertakken/takken.io/compare/{from}...{to}'
+
 /**
  * What Reflex calls the events of this site. A page is called by its title, and by its path as well
  * where another page has the same one, for no two names may be alike.
@@ -115,6 +118,7 @@ export const namesOf = (pages: readonly Titled[]) => {
       })),
     ],
     groups: GROUPS,
+    changesAt: CHANGES_AT,
   }
 }
 
