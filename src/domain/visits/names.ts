@@ -123,7 +123,10 @@ const ENTITIES: Readonly<Record<string, string>> = {
 
 const inText = (html: string): string =>
   html
-    .replaceAll(/<[^>]*>/g, '')
+    // Of what follows a `<`, only that behind its `>` is text.
+    .split('<')
+    .map((piece, nth) => (nth === 0 ? piece : piece.slice(piece.indexOf('>') + 1)))
+    .join('')
     .replaceAll(/&(?:amp|lt|gt|quot|#x27|#39);/g, (entity) => ENTITIES[entity] ?? entity)
     .replaceAll(/\s+/g, ' ')
     .trim()
