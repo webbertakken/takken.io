@@ -68,9 +68,13 @@ const Privacy = (): React.ReactElement => {
                   kept.
                 </li>
                 <li>
-                  We also count which pages are opened, which tools are used, which posts are read
-                  to the end, and which of my products are opened from here. Nothing that you type
-                  or upload is sent.
+                  We also count which pages are opened, which tools are used and whether they
+                  worked, which posts are read to the end, and which of my products are opened from
+                  here. Nothing that you type or upload is sent.
+                </li>
+                <li>
+                  When you come from a site that we know, such as a search engine, we count its
+                  name. Of any other we only count that it was another site.
                 </li>
                 <li>
                   When something breaks, we are told in which part of the site, in which browser, on

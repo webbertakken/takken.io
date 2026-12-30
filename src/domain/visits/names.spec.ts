@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+import { namesOf, titleIn } from './names'
+import { vocabularyOf } from './vocabulary'
+
+const page = (path: string, title: string) => ({ path, title })
+
+describe('the names of a page', () => {
+  it('is its title, and its path as well where two have the same', () => {
+    const { names } = namesOf([
+      page('/', 'Takken.io'),
+      page('/tools/', 'Tools'),
+      page('/tools/text-analyser/', 'Text analyser'),
+      page('/blog/tags', 'Tags'),
+      page('/mindset/tags', 'Tags'),
+    ])
+
+    expect(names.filter(({ events }) => events[0][0] === 'visit').map(({ name }) => name)).toEqual([
+      'Text analyser',
+      'Tags (/blog/tags)',
+      'Tags (/mindset/tags)',
+    ])
+  })
+
+  it('is read from what was built', () => {
+    const titled = (title: string, h1 = '') =>
+      titleIn(`<title data-rh="true">${title}</title><h1 class="a">${h1}</h1>`, 'Takken.io')
+
+    expect(titled('Cleaning a CPU | Takken.io')).toBe('Cleaning a CPU')
+    expect(titled('Takken.io', 'starship<b>.toml</b>')).toBe('starship.toml')
+    expect(titled('Windows &amp; Linux | Takken.io')).toBe('Windows & Linux')
+    expect(titled('4 posts tagged with &quot;Agents&quot; | Takken.io')).toBe('Posts about Agents')
+    expect(titled('Takken.io')).toBeNull()
+    expect(titleIn('nothing', 'Takken.io')).toBeNull()
+  })
+})
+
+describe('the names of the events', () => {
+  it('are for events that the site may tell, and each group holds names that are there', () => {
+    const { names, groups } = namesOf([])
+    const events: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> =
+      vocabularyOf(['/']).events
+    const isTold = ([category, action, type]: readonly [string, string, string?]) =>
+      type === undefined
+        ? events[category]?.[action] !== undefined
+        : events[category]?.[action]?.includes(type)
+
+    expect(names.flatMap((one) => one.events).filter((event) => !isTold(event))).toEqual([])
+    const known = names.map(({ name }) => name)
+    expect(groups.flatMap(({ holds }) => holds).filter((name) => !known.includes(name))).toEqual([])
+  })
+})
