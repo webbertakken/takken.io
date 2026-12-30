@@ -40,7 +40,8 @@ const NAMES: readonly Name[] = [
   {
     events: [['arrival', 'from', STRAIGHT]],
     name: 'Direct',
-    means: 'Somebody typed the address, kept it, or came from an app or a site that does not say so.',
+    means:
+      'Somebody typed the address, kept it, or came from an app or a site that does not say so.',
   },
   {
     events: [['tool', 'used']],
