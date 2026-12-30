@@ -1,0 +1,14 @@
+diff --git a/package.json b/package.json
+index 1ac4113d6022c34a39d6a49ebb1a61b0ad4c4756..d2330cc4c129569493e031db29adf78fdfc635f5 100644
+--- a/package.json
++++ b/package.json
+@@ -31,7 +31,8 @@
+   "exports": {
+     ".": {
+       "types": "./dist/types/htmlminifier.d.ts",
+-      "import": "./src/htmlminifier.js"
++      "import": "./src/htmlminifier.js",
++      "default": "./src/htmlminifier.js"
+     },
+     "./package.json": "./package.json"
+   },
