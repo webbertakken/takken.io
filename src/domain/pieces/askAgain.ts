@@ -7,13 +7,26 @@ export type Runtime = { e: (chunkId: string) => Promise<unknown> }
 /** What is waited before each further try, in milliseconds. */
 const WAITS = [500, 2500]
 
-/** Without a network a try is lost beforehand, so the wait begins once there is one. */
-const wait = (milliseconds: number): Promise<void> =>
+/** A browser may say it has no network while it has one, and never take that back. */
+const LONGEST_WITHOUT_NETWORK = 30_000
+
+/** Without a network a try is lost beforehand. */
+const network = (): Promise<void> =>
   new Promise((resolve) => {
-    const count = () => setTimeout(resolve, milliseconds)
-    if (navigator.onLine) count()
-    else window.addEventListener('online', count, { once: true })
+    if (navigator.onLine) return resolve()
+    const goOn = () => {
+      clearTimeout(lastly)
+      window.removeEventListener('online', goOn)
+      resolve()
+    }
+    const lastly = setTimeout(goOn, LONGEST_WITHOUT_NETWORK)
+    window.addEventListener('online', goOn)
   })
+
+const wait = async (milliseconds: number): Promise<void> => {
+  await network()
+  await new Promise((resolve) => setTimeout(resolve, milliseconds))
+}
 
 /**
  * Has the runtime ask again for a piece that did not arrive. The first render waits for every

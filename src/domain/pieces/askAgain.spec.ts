@@ -59,7 +59,7 @@ describe('askAgain', () => {
     const { runtime, fetching } = losing(1)
 
     const piece = runtime.e('6954')
-    await vi.advanceTimersByTimeAsync(60_000)
+    await vi.advanceTimersByTimeAsync(10_000)
     expect(fetching).toHaveBeenCalledOnce()
 
     online.mockReturnValue(true)
@@ -68,4 +68,14 @@ describe('askAgain', () => {
 
     await expect(piece).resolves.toBe('piece 6954')
   })
+
+  it('asks again after a while when the browser never says the network is back', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    const { runtime } = losing(1)
+
+    const piece = runtime.e('6954')
+    await vi.advanceTimersByTimeAsync(30_500)
+
+    await expect(piece).resolves.toBe('piece 6954')
+  }, 1000)
 })
