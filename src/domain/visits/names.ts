@@ -1,3 +1,4 @@
+import { STRAIGHT } from './cameFrom'
 import type { Tool } from './vocabulary'
 
 type Event = readonly [category: string, action: string, type?: string]
@@ -25,7 +26,7 @@ const each = (category: string, action: string, types: readonly string[]): Event
 const LOOKED = 'Dive log helpers opened'
 const GIVEN = 'Dive logs given'
 const CONVERTED = 'Dive logs that became dives'
-const SENT = 'Visits by who sent them'
+const SENT = 'Visits by source'
 const USED = 'Tools used'
 const READ = 'Posts read to the end'
 const OPENED = 'Products opened from here'
@@ -34,7 +35,12 @@ const NAMES: readonly Name[] = [
   {
     events: [['arrival', 'from']],
     name: SENT,
-    means: 'Somebody came here, and their browser said which site sent them.',
+    means: 'Somebody came here from this source.',
+  },
+  {
+    events: [['arrival', 'from', STRAIGHT]],
+    name: 'Direct',
+    means: 'Somebody typed the address, kept it, or came from an app or a site that does not say so.',
   },
   {
     events: [['tool', 'used']],
@@ -79,7 +85,7 @@ const NAMES: readonly Name[] = [
 ]
 
 const GROUPS: readonly Group[] = [
-  { name: 'Who sent them', means: 'Which site did people come from?', holds: [SENT] },
+  { name: 'Where people come from', means: 'What brought a visit?', holds: [SENT] },
   {
     name: 'From a dive log to a dive',
     means: 'Does it work for whoever gives a file?',

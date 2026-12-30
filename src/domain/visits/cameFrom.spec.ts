@@ -26,7 +26,7 @@ describe('who sent somebody here', () => {
       'Reddit',
       'X',
       'ChatGPT',
-      'Another site',
+      'Google',
     ])
   })
 

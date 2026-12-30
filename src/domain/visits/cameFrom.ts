@@ -2,6 +2,8 @@
 const SENDERS = [
   ['gemini.google.com', 'Gemini'],
   ['bard.google.com', 'Gemini'],
+  // The search app of Android says its own name in the place of an address.
+  ['com.google.android.googlequicksearchbox', 'Google'],
   ['chatgpt.com', 'ChatGPT'],
   ['chat.openai.com', 'ChatGPT'],
   ['claude.ai', 'Claude'],
@@ -43,7 +45,7 @@ const EVERYWHERE = [
 
 const ANOTHER = 'Another site'
 /** Typed, kept, opened from an app or a mail, or from a site that does not say who it is. */
-const STRAIGHT = 'No site that says so'
+export const STRAIGHT = 'No site that says so'
 
 export type Sender =
   | (typeof SENDERS)[number][1]
