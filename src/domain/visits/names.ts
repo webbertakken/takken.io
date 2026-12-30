@@ -22,6 +22,7 @@ const OF_DIVES: readonly Tool[] = ['garmin-to-ssi-dive-log-helper', 'suunto-to-s
 const each = (category: string, action: string, types: readonly string[]): Event[] =>
   types.map((type) => [category, action, type])
 
+const LOOKED = 'Dive log helpers opened'
 const GIVEN = 'Dive logs given'
 const CONVERTED = 'Dive logs that became dives'
 const SENT = 'Visits by who sent them'
@@ -40,6 +41,11 @@ const NAMES: readonly Name[] = [
     name: USED,
     means: 'Somebody typed in a tool, or gave it a file that it could read.',
     more: 'good',
+  },
+  {
+    events: OF_DIVES.map((tool) => ['visit', 'page', `/tools/${tool}/`]),
+    name: LOOKED,
+    means: 'A visit opened the page of a tool that turns the log of a dive into a dive.',
   },
   {
     events: each('tool', 'given', OF_DIVES),
@@ -77,7 +83,7 @@ const GROUPS: readonly Group[] = [
   {
     name: 'From a dive log to a dive',
     means: 'Does it work for whoever gives a file?',
-    holds: [GIVEN, CONVERTED],
+    holds: [LOOKED, GIVEN, CONVERTED],
     inOrder: true,
   },
   { name: 'Tools', means: 'Which tools do people use?', holds: [USED] },
