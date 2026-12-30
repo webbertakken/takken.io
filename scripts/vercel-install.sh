@@ -4,7 +4,7 @@
 # official Linux binary links against; install it only when it is missing.
 set -euo pipefail
 
-if ldconfig -p | grep -q 'libatomic\.so\.1'; then
+if grep -q 'libatomic\.so\.1' < <(ldconfig -p); then
   echo 'vercel-install: libatomic.so.1 present'
 else
   echo 'vercel-install: libatomic.so.1 missing, installing libatomic'
@@ -14,3 +14,4 @@ fi
 ./bin/mise install
 ./bin/mise exec -- node --version
 ./bin/mise exec -- yarn install --immutable
+./scripts/fetch-history.sh
