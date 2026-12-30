@@ -14,11 +14,9 @@ describe('the names of a page', () => {
       page('/mindset/tags', 'Tags'),
     ])
 
-    expect(names.filter(({ events }) => events[0][0] === 'visit').map(({ name }) => name)).toEqual([
-      'Text analyser',
-      'Tags (/blog/tags)',
-      'Tags (/mindset/tags)',
-    ])
+    expect(
+      names.filter(({ means }) => means.includes('opened the page "')).map(({ name }) => name),
+    ).toEqual(['Text analyser', 'Tags (/blog/tags)', 'Tags (/mindset/tags)'])
   })
 
   it('is read from what was built', () => {
@@ -37,8 +35,9 @@ describe('the names of a page', () => {
 describe('the names of the events', () => {
   it('are for events that the site may tell, and each group holds names that are there', () => {
     const { names, groups } = namesOf([])
+    const pages = ['garmin', 'suunto'].map((vendor) => `/tools/${vendor}-to-ssi-dive-log-helper/`)
     const events: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> =
-      vocabularyOf(['/']).events
+      vocabularyOf(['/', ...pages]).events
     const isTold = ([category, action, type]: readonly [string, string, string?]) =>
       type === undefined
         ? events[category]?.[action] !== undefined
