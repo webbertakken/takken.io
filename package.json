@@ -60,7 +60,7 @@
     "clsx": "^2.1.1",
     "css-what": "^8.1.0",
     "docusaurus-gtm-plugin": "^0.0.2",
-    "docusaurus-plugin-content-gists": "^4.0.0",
+    "docusaurus-plugin-content-gists": "patch:docusaurus-plugin-content-gists@npm%3A4.0.0#~/.yarn/patches/docusaurus-plugin-content-gists-npm-4.0.0-4abef54e88.patch",
     "docusaurus-plugin-sass": "^0.2.6",
     "fflate": "^0.8.2",
     "js-cookie": "^3.0.5",
