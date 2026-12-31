@@ -8710,7 +8710,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"docusaurus-plugin-content-gists@npm:^4.0.0":
+"docusaurus-plugin-content-gists@npm:4.0.0":
   version: 4.0.0
   resolution: "docusaurus-plugin-content-gists@npm:4.0.0"
   dependencies:
@@ -8726,6 +8726,25 @@ __metadata:
     react: ^17.0.0||^18.0.0||^19.0.0
     react-dom: "*"
   checksum: 10/c24f04df732c4c914f6a92f79acbb9bf51d9136583cf0ca792966c7e57c82b6dbce47577911429d7cf019d58712e417798ace62548a7cd83b368555c997a26a8
+  languageName: node
+  linkType: hard
+
+"docusaurus-plugin-content-gists@patch:docusaurus-plugin-content-gists@npm%3A4.0.0#~/.yarn/patches/docusaurus-plugin-content-gists-npm-4.0.0-4abef54e88.patch":
+  version: 4.0.0
+  resolution: "docusaurus-plugin-content-gists@patch:docusaurus-plugin-content-gists@npm%3A4.0.0#~/.yarn/patches/docusaurus-plugin-content-gists-npm-4.0.0-4abef54e88.patch::version=4.0.0&hash=de09b9"
+  dependencies:
+    "@docusaurus/core": "npm:^3.1.1"
+    "@docusaurus/theme-classic": "npm:^3.1.1"
+    "@docusaurus/theme-common": "npm:^3.1.1"
+    "@docusaurus/theme-translations": "npm:^3.1.1"
+    "@docusaurus/types": "npm:^3.1.1"
+    "@docusaurus/utils-validation": "npm:^3.1.1"
+    "@octokit/plugin-throttling": "npm:^11.0.1"
+    octokit: "npm:^3.1.2"
+  peerDependencies:
+    react: ^17.0.0||^18.0.0||^19.0.0
+    react-dom: "*"
+  checksum: 10/b17f6ec6f8e5602dac15ff48be6e4ac15bb27a966084f048b9700f5f0ba6bd3f4fc0e563e261f3b79c55c025962655500bea36c313043e1b2fc5dc52c6972edb
   languageName: node
   linkType: hard
 
@@ -16985,7 +17004,7 @@ __metadata:
     cross-env: "npm:^10"
     css-what: "npm:^8.1.0"
     docusaurus-gtm-plugin: "npm:^0.0.2"
-    docusaurus-plugin-content-gists: "npm:^4.0.0"
+    docusaurus-plugin-content-gists: "patch:docusaurus-plugin-content-gists@npm%3A4.0.0#~/.yarn/patches/docusaurus-plugin-content-gists-npm-4.0.0-4abef54e88.patch"
     docusaurus-plugin-sass: "npm:^0.2.6"
     dotenv: "npm:^18.0.0"
     eslint-plugin-unicorn: "npm:^81.0.0"

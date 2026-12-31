@@ -1,0 +1,57 @@
+diff --git a/lib/core/utils/toDayInUtc.js b/lib/core/utils/toDayInUtc.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..24df1e4ac71e0ad93bd2429a1929b594954cb0a1
+--- /dev/null
++++ b/lib/core/utils/toDayInUtc.js
+@@ -0,0 +1,10 @@
++"use strict";
++Object.defineProperty(exports, "__esModule", { value: true });
++exports.toDayInUtc = void 0;
++// What `toDateString` says, but of the day in UTC. The build draws these dates and a browser draws
++// them again in the reader's zone, so they must not depend on it.
++const toDayInUtc = (moment) => {
++    const [weekday, day, month, year] = new Date(moment).toUTCString().replace(',', '').split(' ');
++    return `${weekday} ${month} ${day} ${year}`;
++};
++exports.toDayInUtc = toDayInUtc;
+diff --git a/lib/theme/GistListPage/index.js b/lib/theme/GistListPage/index.js
+index 4d537f5fe6307c3d4f56da038da6af9b6ae94015..dc044f04f34b4f6a1e079c8aa07bb12c5902e65f 100644
+--- a/lib/theme/GistListPage/index.js
++++ b/lib/theme/GistListPage/index.js
+@@ -5,6 +5,7 @@ import GistLayout from '@theme/GistLayout';
+ // @ts-ignore
+ import styles from './styles.module.css';
+ import { createGistsClient } from '../../client/index';
++import { toDayInUtc } from '../../core/utils/toDayInUtc';
+ // Sanitize user-generated content to prevent XSS
+ const sanitizeText = (text) => {
+     if (!text)
+@@ -33,8 +34,8 @@ const GistListPage = ({ gists }) => {
+           {gists.map(({ id, created_at, updated_at, description, files }) => {
+                 const file = Object.values(files)[0];
+                 const title = file ? sanitizeText(file.filename) : 'Untitled';
+-                const createdDate = new Date(created_at).toDateString();
+-                const updatedDate = new Date(updated_at).toDateString();
++                const createdDate = toDayInUtc(created_at);
++                const updatedDate = toDayInUtc(updated_at);
+                 return (<div key={id}>
+                 <li className={styles.item}>
+                   <div className={styles.dates}>
+diff --git a/lib/theme/GistPage/index.js b/lib/theme/GistPage/index.js
+index 67d11194e3cebf280bbe86e339e3937337587064..c73a573116223986c4624a6748c02292facc67eb 100644
+--- a/lib/theme/GistPage/index.js
++++ b/lib/theme/GistPage/index.js
+@@ -8,10 +8,11 @@ import CodeBlock from '@theme/CodeBlock';
+ // @ts-ignore
+ import GistLayout from '@theme/GistLayout';
+ import { mapGitHubLanguageToPrismLanguage } from '../../core/utils/mapGitHubLanguageToPrismLanguage';
++import { toDayInUtc } from '../../core/utils/toDayInUtc';
+ const GistPage = ({ gist }) => {
+     const { created_at, updated_at, files } = gist;
+-    const createdDate = new Date(created_at).toDateString();
+-    const updatedDate = new Date(updated_at).toDateString();
++    const createdDate = toDayInUtc(created_at);
++    const updatedDate = toDayInUtc(updated_at);
+     // Todo - remove exclamation marks
+     return (<GistLayout>
+       {Object.values(files).map((file, index) => {
