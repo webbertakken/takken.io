@@ -55,6 +55,7 @@ describe('handing a release over', () => {
 
   afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllEnvs()
     rmSync(folder, { recursive: true })
   })
 
@@ -86,5 +87,20 @@ describe('handing a release over', () => {
     expect(existsSync(at('asked'))).toBe(false)
     expect(console.log).toHaveBeenCalledWith(expect.stringContaining('this build is no release'))
     expect(existsSync(at('build/assets/main.js.map'))).toBe(false)
+  })
+
+  it('begins by itself when the build runs the script', async () => {
+    const script = path.resolve('scripts/hand-over-to-reflex.mjs')
+    const argv = process.argv
+    vi.resetModules()
+    vi.stubEnv('VERCEL_ENV', 'preview')
+    vi.spyOn(process, 'cwd').mockReturnValue(folder)
+    process.argv = ['node', script]
+
+    await import('../scripts/hand-over-to-reflex.mjs')
+
+    process.argv = argv
+    expect(existsSync(at('build/assets/main.js.map'))).toBe(false)
+    expect(console.log).toHaveBeenCalledWith('1 source maps are not served.')
   })
 })
