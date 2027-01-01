@@ -43,8 +43,9 @@ const Privacy = (): React.ReactElement => {
                   sent to Algolia.
                 </li>
                 <li>
-                  <strong>Cookies</strong> &mdash; We use cookies for preferences, and one to count
-                  visits. Google Analytics may set analytics cookies.
+                  <strong>Cookies</strong> &mdash; We use cookies for preferences, and two for
+                  counting visits: one to count them, and one that remembers when you turn that off.
+                  Google Analytics may set analytics cookies.
                 </li>
               </ul>
             </section>
@@ -61,6 +62,12 @@ const Privacy = (): React.ReactElement => {
                   Your browser carries one cookie with three dates: the day of your last visit, the
                   month of your first, and since when you came every month. It holds no number or
                   name, so it looks the same as that of many others.
+                </li>
+                <li>
+                  When you turn counting off below, a second cookie says that it is off, and nothing
+                  more. From then on this browser is not counted. The cookie with the dates is taken
+                  away, at the latest with your next visit. Either lasts 400 days from your last
+                  visit.
                 </li>
                 <li>
                   From those dates our server works out one word, such as &ldquo;new&rdquo; or

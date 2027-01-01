@@ -6730,12 +6730,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@webbertakken/reflex@file:./vendor/webbertakken-reflex-0.2.0.tgz::locator=takken-io%40workspace%3A.":
-  version: 0.2.0
-  resolution: "@webbertakken/reflex@file:./vendor/webbertakken-reflex-0.2.0.tgz#./vendor/webbertakken-reflex-0.2.0.tgz::hash=fc427c&locator=takken-io%40workspace%3A."
+"@webbertakken/reflex@npm:^0.15.1":
+  version: 0.15.1
+  resolution: "@webbertakken/reflex@npm:0.15.1"
   bin:
     reflex: reflex.js
-  checksum: 10/20efe549ea9c54cd10cc0836c8ce7d9a4dd818fddb0eaf01588f4d5dda1d80e25298be6a4dc2ad7a9347ee84091c667e61c5e139f326fb20dbc40b7f49d2d12a
+  checksum: 10/69683b3c09ca5f783d2f19a643889173f78d24e704fca4cf91d05036937e7837fb96d1eeea5fc2e102a95f640883d9f874644b6a5569836a74eada4a651017f0
   languageName: node
   linkType: hard
 
@@ -16998,7 +16998,7 @@ __metadata:
     "@types/react": "npm:^19"
     "@types/react-dom": "npm:^19"
     "@vitest/coverage-v8": "npm:^5"
-    "@webbertakken/reflex": "file:./vendor/webbertakken-reflex-0.2.0.tgz"
+    "@webbertakken/reflex": "npm:^0.15.1"
     canvas: "npm:^3.2.3"
     clsx: "npm:^2.1.1"
     cross-env: "npm:^10"
