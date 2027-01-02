@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders, screen } from '../../test/test-utils'
@@ -30,25 +31,44 @@ class Arriving {
   send = () => queueMicrotask(() => this.onload())
 }
 
-/** Yet no picture comes of them: as with a picture that a browser or a blocker refuses to draw. */
-class Undrawable {
+/** Whether a picture comes of them: a browser or a blocker can refuse to draw one. */
+let draws = false
+
+class Picture {
+  onload: (() => void) | undefined
   onerror: (() => void) | undefined
   set src(url: string) {
-    if (url) queueMicrotask(() => this.onerror?.())
+    if (url) queueMicrotask(() => (draws ? this.onload : this.onerror)?.())
   }
+}
+
+const failedPicture = async () => {
+  vi.stubGlobal('XMLHttpRequest', Arriving)
+  vi.stubGlobal('Image', Picture)
+  renderWithProviders(<IdealImageWrapper img={img} alt="A sketch" />)
+  return screen.findByText('Error. Click to reload')
 }
 
 describe('a picture that does not draw', () => {
   afterEach(() => {
+    draws = false
     vi.unstubAllGlobals()
   })
 
   it('says so, and offers to try again', async () => {
-    vi.stubGlobal('XMLHttpRequest', Arriving)
-    vi.stubGlobal('Image', Undrawable)
+    expect(await failedPicture()).toBeInTheDocument()
+  })
 
-    renderWithProviders(<IdealImageWrapper img={img} alt="A sketch" />)
+  it.each<[string, (message: HTMLElement) => void]>([
+    ['a press on it', (message) => fireEvent.click(message)],
+    ['Enter', () => fireEvent.keyDown(screen.getByRole('button'), { key: 'Enter' })],
+  ])('is drawn after %s, and nothing is enlarged', async (_, press) => {
+    const message = await failedPicture()
+    draws = true
 
-    expect(await screen.findByText('Error. Click to reload')).toBeInTheDocument()
+    press(message)
+
+    expect(await screen.findByRole('img', { name: 'A sketch' })).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })

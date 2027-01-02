@@ -3,6 +3,12 @@ import IdealImage from '@theme-original/IdealImage'
 import cx from 'clsx'
 import React, { useState, useEffect } from 'react'
 
+/**
+ * What a picture that is not drawn says over itself, as "Click to load" or that it failed. It is
+ * the box that follows the empty frame, and a press is then for the picture and enlarges nothing.
+ */
+const SAYS_SO = 'svg + div'
+
 interface IdealImageWrapperProps extends React.ComponentProps<typeof IdealImage> {
   source?: React.JSX.Element
   noPadding?: boolean
@@ -75,11 +81,15 @@ const IdealImageWrapper: React.FC<IdealImageWrapperProps> = ({
         role="button"
         tabIndex={0}
         aria-haspopup="dialog"
-        onClick={open}
+        onClick={(event) => {
+          if (!event.currentTarget.querySelector(SAYS_SO)) open()
+        }}
         onKeyDown={(event) => {
           if (event.key !== 'Enter' && event.key !== ' ') return
           event.preventDefault()
-          open()
+          // A key presses what a pointer would: what the picture says, or else the picture.
+          const said = event.currentTarget.querySelector<HTMLElement>(SAYS_SO)
+          ;(said ?? event.currentTarget).click()
         }}
         className={cx(
           'cursor-zoom-in leading-[0] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink',
