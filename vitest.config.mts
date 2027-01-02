@@ -7,18 +7,18 @@ import { defineConfig } from 'vitest/config'
 // inherit it.
 process.env.TZ = 'UTC'
 
-// The theme of the gists plugin ships JSX in `.js` files, which only Docusaurus' bundler reads.
-const gistsThemeJsx: Plugin = {
-  name: 'gists-theme-jsx',
+// The themes of some plugins ship JSX in `.js` files, which only Docusaurus' bundler reads.
+const themeJsx: Plugin = {
+  name: 'theme-jsx',
   enforce: 'pre',
   transform: (code, id) =>
-    /docusaurus-plugin-content-gists\/lib\/theme\/.*\.js$/.test(id)
+    /(?:docusaurus-plugin-content-gists|plugin-ideal-image)\/lib\/theme\/.*\.js$/.test(id)
       ? transformWithOxc(code, id, { lang: 'jsx' })
       : undefined,
 }
 
 export default defineConfig({
-  plugins: [gistsThemeJsx],
+  plugins: [themeJsx],
   resolve: {
     alias: {
       // More specific aliases must precede the general `@site` prefix alias.
@@ -37,6 +37,14 @@ export default defineConfig({
       ),
       '@theme/GistLayout': path.resolve(import.meta.dirname, './src/test/mocks/gist-layout.tsx'),
       '@theme/CodeBlock': path.resolve(import.meta.dirname, './src/test/mocks/code-block.tsx'),
+      '@theme/IdealImageLegacy': path.resolve(
+        import.meta.dirname,
+        './node_modules/@docusaurus/plugin-ideal-image/lib/theme/IdealImageLegacy/index.js',
+      ),
+      '@docusaurus/Translate': path.resolve(
+        import.meta.dirname,
+        './src/test/mocks/docusaurus-translate.ts',
+      ),
       '@docusaurus/ErrorBoundary': path.resolve(
         import.meta.dirname,
         './src/test/mocks/docusaurus-error-boundary.tsx',
@@ -57,7 +65,9 @@ export default defineConfig({
     globals: true,
     env: { TZ: 'UTC' },
     setupFiles: ['./src/test/setup.ts'],
-    server: { deps: { inline: ['docusaurus-plugin-content-gists'] } },
+    server: {
+      deps: { inline: ['docusaurus-plugin-content-gists', '@docusaurus/plugin-ideal-image'] },
+    },
     // Exclude post-build tests from regular test runs
     exclude: ['**/node_modules/**', '**/tests/post-build/**'],
     coverage: {
