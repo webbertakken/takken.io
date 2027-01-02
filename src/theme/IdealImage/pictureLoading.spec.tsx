@@ -59,6 +59,12 @@ describe('a picture that does not draw', () => {
     expect(await failedPicture()).toBeInTheDocument()
   })
 
+  it('still says which picture it is', async () => {
+    await failedPicture()
+
+    expect(screen.getByRole('button', { name: /A sketch/ })).toBeInTheDocument()
+  })
+
   it.each<[string, (message: HTMLElement) => void]>([
     ['a press on it', (message) => fireEvent.click(message)],
     ['Enter', () => fireEvent.keyDown(screen.getByRole('button'), { key: 'Enter' })],

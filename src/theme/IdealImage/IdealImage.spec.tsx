@@ -6,7 +6,9 @@ import IdealImageWrapper from './index'
 
 type Img = ComponentProps<typeof IdealImageWrapper>['img']
 
-const enlarge = () => fireEvent.click(screen.getByRole('button', { name: /A sketch/ }))
+// A stylesheet hides the second copy of the name while a picture is drawn, and jsdom has none.
+const picture = () => screen.getByRole('button', { name: /A sketch/ })
+const enlarge = () => fireEvent.click(picture())
 const enlargedImage = () => screen.getByRole('dialog').querySelector('img') as HTMLImageElement
 
 describe('IdealImageWrapper', () => {
@@ -23,13 +25,13 @@ describe('IdealImageWrapper', () => {
   it('is reachable with the keyboard', () => {
     renderWithProviders(<IdealImageWrapper img="/sketch.png" alt="A sketch" />)
 
-    expect(screen.getByRole('button', { name: 'A sketch' })).toHaveAttribute('tabindex', '0')
+    expect(picture()).toHaveAttribute('tabindex', '0')
   })
 
   it.each(['Enter', ' '])('opens the enlarged image on %j', (key) => {
     renderWithProviders(<IdealImageWrapper img="/sketch.png" alt="A sketch" />)
 
-    fireEvent.keyDown(screen.getByRole('button', { name: 'A sketch' }), { key })
+    fireEvent.keyDown(picture(), { key })
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
@@ -37,7 +39,7 @@ describe('IdealImageWrapper', () => {
   it('ignores other keys', () => {
     renderWithProviders(<IdealImageWrapper img="/sketch.png" alt="A sketch" />)
 
-    fireEvent.keyDown(screen.getByRole('button', { name: 'A sketch' }), { key: 'a' })
+    fireEvent.keyDown(picture(), { key: 'a' })
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
@@ -49,9 +51,7 @@ describe('IdealImageWrapper', () => {
 
     enlarge()
 
-    expect(screen.getByRole('button', { name: 'A sketch' }).querySelector('img')).toHaveClass(
-      'rounded-lg',
-    )
+    expect(picture().querySelector('img')).toHaveClass('rounded-lg')
     expect(enlargedImage()).not.toHaveClass('rounded-lg')
   })
 
@@ -88,26 +88,64 @@ describe('IdealImageWrapper', () => {
     expect(enlargedImage()).toHaveAttribute('src', expected)
   })
 
-  it('sizes the enlarged image to the original aspect ratio', () => {
-    const loaded: Array<{ onload: () => void }> = []
+  /** Every picture that is asked for, to be measured. */
+  const askedFor = () => {
+    const asked: Array<{ onload: () => void }> = []
     vi.stubGlobal(
       'Image',
       class {
         naturalWidth = 400
         naturalHeight = 500
-        src = ''
         onload = () => {}
-        constructor() {
-          loaded.push(this)
+        set src(_: string) {
+          asked.push(this)
         }
       },
     )
-    renderWithProviders(<IdealImageWrapper img="/sketch.png" alt="A sketch" />)
+    return asked
+  }
 
-    act(() => loaded.forEach((image) => image.onload()))
+  const shape = {
+    width: 'min(-50px + 100vw, -72px + 80vh)',
+    height: 'min(-90px + 100vh, -62.5px + 125vw)',
+  }
+
+  it('measures a picture of unknown size once it is enlarged, and not before', () => {
+    const asked = askedFor()
+    renderWithProviders(<IdealImageWrapper img="/sketch.png" alt="A sketch" />)
+    expect(asked).toHaveLength(0)
+
+    enlarge()
+    act(() => asked.forEach((image) => image.onload()))
+
+    expect(asked).toHaveLength(1)
+    expect(enlargedImage().style.width).toBe(shape.width)
+    expect(enlargedImage().style.height).toBe(shape.height)
+  })
+
+  it('shapes the enlarged picture by what the build says of it, and asks for nothing', () => {
+    const asked = askedFor()
+    const built = { src: { images: [{ path: '/large.png', width: 400, height: 500 }] } }
+    renderWithProviders(<IdealImageWrapper img={built as unknown as Img} alt="A sketch" />)
+
     enlarge()
 
-    expect(enlargedImage().style.width).toBe('min(-50px + 100vw, -72px + 80vh)')
-    expect(enlargedImage().style.height).toBe('min(-90px + 100vh, -62.5px + 125vw)')
+    expect(asked).toHaveLength(0)
+    expect(enlargedImage().style.width).toBe(shape.width)
+    expect(enlargedImage().style.height).toBe(shape.height)
+  })
+
+  it('leaves a link of the source to itself, by key and by pointer', () => {
+    renderWithProviders(
+      <IdealImageWrapper img="/sketch.png" alt="A sketch" source={<a href="#licence">CC BY</a>} />,
+    )
+    const link = screen.getByRole('link', { name: 'CC BY' })
+
+    const isLeft = fireEvent.keyDown(link, { key: 'Enter' })
+    fireEvent.click(link)
+
+    expect(picture()).not.toContainElement(link)
+    expect(isLeft).toBe(true)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })
