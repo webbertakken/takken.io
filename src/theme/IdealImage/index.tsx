@@ -81,7 +81,12 @@ const IdealImageWrapper: React.FC<IdealImageWrapperProps> = ({
           event.preventDefault()
           open()
         }}
-        className="cursor-zoom-in leading-[0] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink"
+        className={cx(
+          'cursor-zoom-in leading-[0] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink',
+          // What the picture says over itself, as that it did not load. With no height of a line its
+          // words would lie on top of each other, and white words need a dark ground.
+          '[&_svg+div]:h-auto! [&_svg+div]:rounded-lg [&_svg+div]:bg-black/75 [&_svg+div]:p-2 [&_svg+div]:leading-normal',
+        )}
       >
         <div className="flex flex-col pb-8">
           {/*
