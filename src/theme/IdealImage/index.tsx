@@ -23,30 +23,32 @@ const IdealImageWrapper: React.FC<IdealImageWrapperProps> = ({
   ...rest
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false)
-  const [originalDimensions, setOriginalDimensions] = useState({ width: 2000, height: 1200 })
+  const [measured, setMeasured] = useState({ width: 2000, height: 1200 })
 
   const open = () => setIsOpen(true)
   const close = () => setIsOpen(false)
 
-  // Extract the original source for high-res modal display
-  // Use the largest available image from IdealImage's images array
+  // The enlarged picture is the largest one that the build made, whose size the build knows.
+  const largest = typeof img === 'string' ? undefined : img.src?.images?.slice(-1)[0]
   const originalSrc =
-    typeof img === 'string'
-      ? img
-      : img.src?.images?.slice(-1)[0]?.path || img.src?.src || img.src || img
+    typeof img === 'string' ? img : largest?.path || img.src?.src || img.src || img
+  const builtWidth = largest?.width
+  const builtHeight = largest?.height
 
-  // Load original image to get true dimensions for modal aspect ratio
+  // One of which no size is known, as in development, is measured once it is wanted.
   useEffect(() => {
+    if (!isOpen || (builtWidth && builtHeight)) return
     const image = new Image()
     image.onload = () => {
-      setOriginalDimensions({ width: image.naturalWidth, height: image.naturalHeight })
+      setMeasured({ width: image.naturalWidth, height: image.naturalHeight })
     }
     image.src = originalSrc
-  }, [originalSrc])
+  }, [isOpen, originalSrc, builtWidth, builtHeight])
 
-  // Use original dimensions for modal aspect ratio calculations
-  const aspectRatio = originalDimensions.width / originalDimensions.height
-  const reverseAspectRatio = originalDimensions.height / originalDimensions.width
+  const width = builtWidth || measured.width
+  const height = builtHeight || measured.height
+  const aspectRatio = width / height
+  const reverseAspectRatio = height / width
 
   return (
     <>
@@ -77,28 +79,30 @@ const IdealImageWrapper: React.FC<IdealImageWrapperProps> = ({
         </Modal>
       )}
 
-      <div
-        role="button"
-        tabIndex={0}
-        aria-haspopup="dialog"
-        onClick={(event) => {
-          if (!event.currentTarget.querySelector(SAYS_SO)) open()
-        }}
-        onKeyDown={(event) => {
-          if (event.key !== 'Enter' && event.key !== ' ') return
-          event.preventDefault()
-          // A key presses what a pointer would: what the picture says, or else the picture.
-          const said = event.currentTarget.querySelector<HTMLElement>(SAYS_SO)
-          ;(said ?? event.currentTarget).click()
-        }}
-        className={cx(
-          'cursor-zoom-in leading-[0] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink',
-          // What the picture says over itself, as that it did not load. With no height of a line its
-          // words would lie on top of each other, and white words need a dark ground.
-          '[&_svg+div]:h-auto! [&_svg+div]:rounded-lg [&_svg+div]:bg-black/75 [&_svg+div]:p-2 [&_svg+div]:leading-normal',
-        )}
-      >
-        <div className="flex flex-col pb-8">
+      <div className="flex flex-col pb-8">
+        <div
+          role="button"
+          tabIndex={0}
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            if (!event.currentTarget.querySelector(SAYS_SO)) open()
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return
+            event.preventDefault()
+            // A key presses what a pointer would: what the picture says, or else the picture.
+            const said = event.currentTarget.querySelector<HTMLElement>(SAYS_SO)
+            ;(said ?? event.currentTarget).click()
+          }}
+          className={cx(
+            'group cursor-zoom-in leading-[0] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink',
+            // What the picture says over itself, as that it did not load. With no height of a line
+            // its words would lie on top of each other, and white words need a dark ground.
+            '[&_svg+div]:h-auto! [&_svg+div]:rounded-lg [&_svg+div]:bg-black/75 [&_svg+div]:p-2 [&_svg+div]:leading-normal',
+          )}
+        >
+          {/* A picture that is not drawn has no name of its own. */}
+          <span className="sr-only group-has-[img]:hidden">{alt}</span>
           {/*
             Its other loader asks for each picture twice, and catches nothing of the second time: a
             picture that did not draw was an error that nothing caught, and stayed a blank box.
@@ -110,12 +114,13 @@ const IdealImageWrapper: React.FC<IdealImageWrapperProps> = ({
             {...rest}
             className={cx(className, { 'pb-8': !noPadding })}
           />
-          {source && (
-            <sup>
-              <sub>{source}</sub>
-            </sup>
-          )}
         </div>
+        {/* Beside the button: a link in it is then a link of its own, for a key as for a pointer. */}
+        {source && (
+          <sup>
+            <sub>{source}</sub>
+          </sup>
+        )}
       </div>
     </>
   )
