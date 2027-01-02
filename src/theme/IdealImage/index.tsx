@@ -84,9 +84,14 @@ const IdealImageWrapper: React.FC<IdealImageWrapperProps> = ({
         className="cursor-zoom-in leading-[0] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink"
       >
         <div className="flex flex-col pb-8">
+          {/*
+            Its other loader asks for each picture twice, and catches nothing of the second time: a
+            picture that did not draw was an error that nothing caught, and stayed a blank box.
+          */}
           <IdealImage
             img={img}
             alt={alt}
+            loader="image"
             {...rest}
             className={cx(className, { 'pb-8': !noPadding })}
           />
